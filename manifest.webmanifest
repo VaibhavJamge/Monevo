@@ -1,7 +1,7 @@
 {
   "name": "Monevo",
   "short_name": "Monevo",
-  "description": "Voice-first personal finance tracker with budgets, goals, udhaar, reports and AI insights.",
+  "description": "Voice-first personal finance tracker with streaks, quick-repeat, SMS parser, PRO insights, goals, udhaar, group splits and AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,6 +14,36 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Voice Log",
+      "short_name": "Voice",
+      "description": "Tap and speak an expense immediately",
+      "url": "./?action=voice",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Insights",
+      "short_name": "Insights",
+      "description": "Open PRO spending insights",
+      "url": "./?action=insights",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Add Expense",
+      "short_name": "Add",
+      "description": "Add an expense manually",
+      "url": "./?action=add",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "My Plan",
+      "short_name": "Plan",
+      "description": "Goals, budgets and udhaar",
+      "url": "./?action=plan",
+      "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
 }
