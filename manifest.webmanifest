@@ -1,0 +1,19 @@
+{
+  "name": "Monevo",
+  "short_name": "Monevo",
+  "description": "Voice-first personal finance tracker with budgets, goals, udhaar, reports and AI insights.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F6FB",
+  "theme_color": "#7C53F2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
