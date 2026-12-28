@@ -880,6 +880,107 @@ input::-webkit-inner-spin-button{appearance:none}
 .cal-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:8px;font-size:10px;color:var(--mute)}
 .cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 
+/* ============ FULL-SCREEN PASSWORD-PROTECTED OWNER CONSOLE ============ */
+#owner-overlay{
+  position:fixed;inset:0;z-index:80;background:var(--bg);
+  overflow:auto;padding:24px 20px 60px;
+}
+.oc-wrap{max-width:1160px;margin:0 auto}
+.oc-lock-wrap{
+  min-height:86dvh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.oc-lock-card{
+  width:min(100%,420px);background:var(--card);border:1px solid var(--line);
+  border-radius:28px;padding:30px 26px;box-shadow:var(--shadow-lg);text-align:center;
+}
+.oc-lock-icon{
+  width:60px;height:60px;border-radius:20px;background:var(--hero-grad);color:#fff;
+  display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 10px 24px rgba(132,88,246,.32);
+}
+.oc-lock-icon svg{width:28px;height:28px}
+.oc-lock-card input{
+  width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:15px;
+  padding:12px 14px;text-align:center;font-size:16px;margin:14px 0 8px;outline:0;
+}
+.oc-lock-card input:focus{border-color:var(--purple)}
+.oc-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.oc-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--purple);margin-bottom:4px}
+.oc-head h1{font-size:30px;font-weight:800;letter-spacing:-.035em;margin:0}
+.oc-head small{display:block;margin-top:4px;font-size:12.5px}
+.oc-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.oc-btn{
+  padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;
+  border:1.5px solid var(--line);background:var(--card);color:var(--text);
+}
+.oc-btn.pri{background:var(--purple);border-color:var(--purple);color:#fff}
+.oc-btn.outline{border-color:var(--purple);color:var(--purple);background:transparent}
+.oc-kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;
+}
+@media(max-width:860px){.oc-kpis{grid-template-columns:repeat(2,1fr)}}
+.oc-kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.oc-kpi strong{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.oc-kpi span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mute);margin-top:6px;text-transform:uppercase}
+.oc-kpi small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.oc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.oc-tab{
+  padding:9px 17px;border-radius:99px;font-size:13px;font-weight:700;
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+}
+.oc-tab.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 6px 16px rgba(132,88,246,.28)}
+.oc-tools{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;
+}
+.oc-search{
+  flex:1;min-width:210px;background:var(--card);border:1px solid var(--line);
+  border-radius:99px;padding:9px 16px;font-size:13.5px;outline:0;
+}
+.oc-search:focus{border-color:var(--purple)}
+.oc-table-wrap{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  overflow:auto;box-shadow:var(--shadow);
+}
+.oc-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px}
+.oc-table th{
+  text-align:left;padding:12px 14px;font-size:10px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--mute);
+  background:var(--card-2);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.oc-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.oc-table tr:last-child td{border-bottom:0}
+.oc-table tbody tr.click{cursor:pointer}
+.oc-table tbody tr.click:hover{background:var(--purple-tint)}
+.oc-badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;
+  font-size:11px;font-weight:700;white-space:nowrap;
+  background:var(--card-2);color:var(--mute);
+}
+.oc-badge.ok{background:var(--pos-soft);color:var(--pos)}
+.oc-badge.warn{background:var(--warn-soft);color:var(--warn)}
+.oc-badge.neg{background:var(--neg-soft);color:var(--neg)}
+.oc-badge.pur{background:var(--purple-soft);color:var(--purple-d)}
+.oc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:780px){.oc-grid-2{grid-template-columns:1fr}}
+.oc-banner{
+  background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+  color:var(--warn);border-radius:16px;padding:11px 14px;font-size:12.5px;font-weight:600;
+  margin-bottom:14px;
+}
+.oc-user-drawer{
+  position:fixed;inset:0;z-index:90;background:rgba(12,10,24,.5);backdrop-filter:blur(4px);
+  display:flex;justify-content:flex-end;
+}
+.oc-drawer-panel{
+  width:min(100%,520px);height:100%;background:var(--bg);overflow:auto;
+  padding:22px 20px 40px;box-shadow:-12px 0 40px rgba(0,0,0,.22);
+}
+
 .g-shell{
   width:min(100%,440px);min-height:100dvh;background:var(--bg);
   display:flex;flex-direction:column;justify-content:space-between;
@@ -1670,6 +1771,7 @@ function reply(qText){
 const chat=[];
 async function ask_ai(qText){
   qText=qText.trim();if(!qText)return;
+  logEvent('ai_ask',{len:qText.length});
   const history=chat.slice(-4),turn=[qText,'Thinking…'];chat.push(turn);
   const show=()=>{if(tab==='ai'){render();scrollTo(0,document.body.scrollHeight)}};show();
   let answer;
@@ -2244,6 +2346,7 @@ function add(text,autoSave=false){
   if(autoSave){
     if(sel&&tab==='home'&&!/yesterday|kal|parso|days? ago/i.test(text))list.forEach(x=>x.date=sel);
     S.tx.push(...list);save();if($('#say'))$('#say').value='';render();
+    logEvent('tx_add_voice',{count:list.length,amt:sum(list),cat:list[0]?.cat,acc:list[0]?.acc});
     let msg;
     if(list.length===1){
       const x=list[0];
@@ -2284,6 +2387,7 @@ function add(text,autoSave=false){
     });
     if(sel&&tab==='home'&&!/yesterday/i.test(text))list.forEach(x=>x.date=sel);
     S.tx.push(...list);save();if($('#say'))$('#say').value='';render();
+    logEvent('tx_add_typed',{count:list.length,amt:sum(list),cat:list[0]?.cat,acc:list[0]?.acc});
     toast('Saved '+list.length+(list.length>1?' entries':' entry')+(ok?'':' (this browser cannot keep data)'),()=>S.tx=S.tx.filter(x=>!list.includes(x)));
   };
   d.showModal();
@@ -2339,8 +2443,10 @@ function edit(x,isNew){
       if(isNew)S.tx.push(x);
       const k=key(f.note.value);if(k&&f.cat.value!==x.cat)(S.learn||={})[k]=f.cat.value;
       Object.assign(x,{amt:+f.amt.value,cat:f.cat.value,acc:f.acc.value,date:f.date.value,note:f.note.value});
+      logEvent(isNew?'tx_add_manual':'tx_edit',{amt:x.amt,cat:x.cat,acc:x.acc});
     }else if(d.returnValue==='del'){
       S.tx=S.tx.filter(y=>y!==x);toast('Entry deleted',()=>S.tx.push(x));
+      logEvent('tx_delete',{amt:x.amt,cat:x.cat});
     }else return;
     save();render();
   };
@@ -2550,7 +2656,7 @@ function setupAction(action,index){
     if(+x.budget>0)S.budget.All=+x.budget;else if(x.budget==='')delete S.budget.All;
     if(x.goalName&&+x.goalTarget>0)S.goal={name:x.goalName,target:+x.goalTarget,by:x.goalDate||'',saved:S.goal?.saved||0};
     else if(!x.goalName)delete S.goal;
-    S.setupComplete=true;save();setupDraft=null;d.onclose=null;d.close();render();toast('Your Monevo setup is complete.');
+    S.setupComplete=true;save();logEvent('setup_complete',{role:S.role,city:S.profile.city,budget:!!S.budget.All,goal:!!S.goal});setupDraft=null;d.onclose=null;d.close();render();toast('Your Monevo setup is complete.');
   }
 }
 
@@ -2573,7 +2679,7 @@ async function saveFile(){
   try{
     const dl=await window.claude?.use('downloads');if(dl)return await dl.save({filename:name,data});
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup file saved.');
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup file saved.');logEvent('backup_export',{tx:S.tx.length});
   }catch(e){toast('The file was not saved.')}
 }
 const P={
@@ -2585,10 +2691,10 @@ const P={
   iou:()=>ask('Add udhaar',[['name','Person'],['amt','Amount ('+curInfo()[0]+')','number']],o=>setTimeout(()=>{const d=$('#dlg');d.innerHTML=`<form method="dialog"><h2>Who owes?</h2><div class="two"><button class="btn pri" value="1">${esc(o.name)} owes me</button><button class="btn" value="-1">I owe ${esc(o.name)}</button></div></form>`;d.returnValue='';d.onclose=()=>{if(!d.returnValue)return;(S.iou||=[]).push({name:o.name,amt:o.amt*+d.returnValue});save();render()};d.showModal()})),
   split:()=>ask('Split a bill you paid',[['what','What for'],['total','Total ('+curInfo()[0]+')','number'],['who','Friends, separated by commas']],o=>{const who=o.who.split(',').map(x=>x.trim()).filter(Boolean);if(!who.length)return;const share=Math.round(o.total/(who.length+1)*100)/100;who.forEach(name=>(S.iou||=[]).push({name,amt:share}));const x=parse(o.what+' '+share)[0];if(x){x.note=o.what;S.tx.push(x)}}),
   rec:()=>ask('Recurring payment',[['name','Name'],['amt','Amount ('+curInfo()[0]+')','number'],['day','Day of month (1 to 31)','number']],o=>{const dy=Math.min(31,Math.max(1,Math.round(o.day)));(S.rec||=[]).push({...o,day:dy,cat:parse(o.name+' 1')[0]?.cat||'Bills',last:dy<new Date().getDate()?mon():ago(new Date().getDate()).slice(0,7)});setTimeout(()=>{recur();render()})}),
-  settle:i=>{const [x]=S.iou.splice(i,1);save();render();toast('Marked settled',()=>S.iou.push(x))},
-  stop:i=>{const [x]=S.rec.splice(i,1);save();render();toast('Stopped',()=>S.rec.push(x))},
+  settle:i=>{const [x]=S.iou.splice(i,1);save();logEvent('iou_settle',{amt:Math.abs(x?.amt||0)});render();toast('Marked settled',()=>S.iou.push(x))},
+  stop:i=>{const [x]=S.rec.splice(i,1);save();logEvent('rec_stop',{amt:x?.amt||0});render();toast('Stopped',()=>S.rec.push(x))},
   csv:async()=>{
-    const data=csv();
+    const data=csv();logEvent('csv_export',{tx:S.tx.length});
     try{
       const dl=await window.claude?.use('downloads');if(dl)return await dl.save({filename:'monevo.csv',data});
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download='monevo-'+ago(0)+'.csv';a.click();
@@ -2727,7 +2833,20 @@ function gate(msg,loading){
     if(error)gate('Sign-in failed. Please try again.');
   };
 }
+function deviceLabel(){
+  const ua=navigator.userAgent||'';
+  const os=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':/Windows/i.test(ua)?'Windows':/Mac/i.test(ua)?'macOS':/Linux/i.test(ua)?'Linux':'Web';
+  const br=/Edg\//i.test(ua)?'Edge':/Chrome\//i.test(ua)?'Chrome':/Safari\//i.test(ua)?'Safari':/Firefox\//i.test(ua)?'Firefox':'Browser';
+  return os+' · '+br;
+}
+function logEvent(event,details={}){
+  if(!me||!SB||DEMO)return;
+  try{
+    SB.from('activity_events').insert({user_id:me.id,email:me.email,event,details,device:deviceLabel()}).then(()=>{},()=>{});
+  }catch(e){}
+}
 async function track(){
+  logEvent('login',{pwa:matchMedia?.('(display-mode:standalone)').matches||false});
   const {data}=await SB.from('sessions').insert({user_id:me.id,email:me.email}).select('id').single();
   if(!data)return;let secs=0;
   setInterval(()=>{if(document.visibilityState!=='visible')return;secs+=15;SB.from('sessions').update({seconds:secs}).eq('id',data.id).then()},15000);
@@ -2745,6 +2864,7 @@ async function start(){
 }
 async function signOut(){
   clearTimeout(pushTimer);
+  logEvent('sign_out',{});
   const up=await SB.from('app_data').upsert({user_id:me.id,data:S});
   if(up.error)return toast('Connect to the internet before signing out, so nothing is lost.');
   const {error}=await SB.auth.signOut();
@@ -2752,13 +2872,319 @@ async function signOut(){
   localStorage.removeItem(KEY);location.reload();
 }
 const dur=n=>n<60?n+' sec':n<3600?Math.round(n/60)+' min':(n/3600).toFixed(1)+' hr';
-const when_=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+const when_=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
+
+/* Full-screen Password-Protected Owner Console (Clavis-style detail) */
+let ocPass='',ocData=null,ocLegacy=false,ocTab='users',ocSearch='',ocRole='',ocCity='',ocAction='',ocSelectedUser=null;
+const OC_LABELS={
+  login:['Login','ok'],
+  sign_out:['Sign out',''],
+  setup_complete:['Setup done','pur'],
+  tx_add_voice:['Voice add','pur'],
+  tx_add_manual:['Manual add','ok'],
+  tx_add_typed:['Typed add','ok'],
+  tx_edit:['Edit tx','warn'],
+  tx_delete:['Delete tx','neg'],
+  ai_ask:['Monevo AI','pur'],
+  iou_settle:['Udhaar settle','ok'],
+  rec_stop:['Rec stopped','warn'],
+  csv_export:['CSV export',''],
+  backup_export:['Backup saved','']
+};
+function ocBadge(ev){
+  const [lbl,cls]=OC_LABELS[ev]||[ev,''];
+  return `<span class="oc-badge ${cls}">${esc(lbl)}</span>`;
+}
+function ocDetailsText(d){
+  if(!d||typeof d!=='object')return '—';
+  const parts=[];
+  if(d.amt!=null)parts.push(money(d.amt));
+  if(d.cat)parts.push(nm(d.cat));
+  if(d.acc&&d.acc!=='Not set')parts.push(d.acc);
+  if(d.count>1)parts.push(d.count+' entries');
+  if(d.tx!=null)parts.push(d.tx+' tx');
+  if(d.role)parts.push(d.role);
+  if(d.city)parts.push(d.city);
+  if(d.len!=null)parts.push(d.len+' chars');
+  if(d.pwa)parts.push('PWA');
+  return parts.join(' · ')||'—';
+}
+function ocDownloadCSV(filename,headers,rows){
+  const escCell=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+  const body='\ufeff'+[headers.map(escCell).join(','),...rows.map(r=>r.map(escCell).join(','))].join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}));
+  a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('CSV downloaded.');
+}
+function ocEnsureEl(){
+  let el=$('#owner-overlay');
+  if(!el){el=document.createElement('div');el.id='owner-overlay';document.body.append(el)}
+  return el;
+}
+function ocClose(){
+  $('#owner-overlay')?.remove();
+  ocSelectedUser=null;
+}
+function ocLock(){
+  ocPass='';ocData=null;ocLegacy=false;ocSelectedUser=null;
+  ocRenderLock('');
+}
+function ocRenderLock(errMsg,showLegacy=false){
+  const el=ocEnsureEl();
+  el.innerHTML=`<div class="oc-lock-wrap">
+    <div class="oc-lock-card">
+      <div class="oc-lock-icon">${ic('shield')}</div>
+      <div class="oc-eyebrow">OWNER CONSOLE</div>
+      <h2 style="font-size:24px;margin:4px 0 6px">Locked</h2>
+      <small style="display:block;line-height:1.45">Protected by server-side password verification in Supabase for <strong>${esc(me?.email||OWNER)}</strong>.</small>
+      <form id="oc-unlock-form">
+        <input id="oc-pass-inp" type="password" placeholder="Enter owner password" autocomplete="current-password" required autofocus>
+        ${errMsg?`<p style="color:var(--neg);font-size:12.5px;margin:4px 0 10px;font-weight:600">${esc(errMsg)}</p>`:''}
+        <button type="submit" class="btn pri wide" style="margin-top:6px;height:48px">Unlock Console</button>
+      </form>
+      ${showLegacy?`<button type="button" class="btn soft wide" style="margin-top:9px" id="oc-legacy-btn">Open Basic View (without SQL upgrade)</button>`:''}
+      <button type="button" class="link" style="margin-top:12px;display:inline-block" id="oc-close-btn">← Back to Monevo</button>
+    </div>
+  </div>`;
+  $('#oc-close-btn').onclick=ocClose;
+  if($('#oc-legacy-btn'))$('#oc-legacy-btn').onclick=ocLoadLegacy;
+  $('#oc-unlock-form').onsubmit=async e=>{
+    e.preventDefault();
+    const p=$('#oc-pass-inp').value;
+    const btn=e.target.querySelector('button[type=submit]');
+    btn.disabled=true;btn.textContent='Verifying…';
+    await ocFetchFull(p);
+  };
+}
+async function ocFetchFull(pass){
+  const {data,error}=await SB.rpc('owner_dashboard',{p_pass:pass});
+  if(error){
+    const msg=String(error.message||'');
+    const missing=/owner_dashboard|does not exist|schema cache/i.test(msg);
+    if(missing){
+      ocRenderLock('Full console SQL not installed yet. Run supabase_owner_console.sql in Supabase SQL Editor.',true);
+    }else{
+      ocRenderLock('Incorrect password or unauthorized account.',false);
+    }
+    return;
+  }
+  ocPass=pass;ocData=data;ocLegacy=false;
+  ocRenderDashboard();
+}
+async function ocLoadLegacy(){
+  const [a,b]=await Promise.all([
+    SB.rpc('owner_report'),
+    SB.from('sessions').select('email,started_at,seconds').order('started_at',{ascending:false}).limit(100)
+  ]);
+  if(a.error||b.error)return ocRenderLock('Could not load legacy report. Check Supabase SQL setup.');
+  const users=(a.data||[]).map(u=>({
+    email:u.email,name:'',role:'',city:'',currency:'INR',lang:'',setup_complete:false,
+    tx_count:0,visits:+u.visits||0,total_seconds:+u.seconds||0,last_login:u.last_login,
+    last_active:u.last_login,event_count:0,voice_count:0,ai_count:0,last_device:''
+  }));
+  const totSec=users.reduce((s,u)=>s+u.total_seconds,0);
+  const totVis=users.reduce((s,u)=>s+u.visits,0);
+  ocData={
+    generated_at:new Date().toISOString(),
+    summary:{total_users:users.length,active_today:0,active_7d:0,total_sessions:totVis,total_seconds:totSec,total_tx:0,setup_completed:0,total_events:0},
+    users,sessions:b.data||[],events:[],daily:[]
+  };
+  ocLegacy=true;ocTab='users';
+  ocRenderDashboard();
+}
+function ocRenderDashboard(){
+  if(!ocData)return;
+  const el=ocEnsureEl(),S0=ocData.summary||{};
+  const users=ocData.users||[],sessions=ocData.sessions||[],events=ocData.events||[],daily=ocData.daily||[];
+  const cities=[...new Set(users.map(u=>u.city).filter(Boolean))].sort();
+  const roles=[...new Set(users.map(u=>u.role).filter(Boolean))].sort();
+  const evTypes=[...new Set(events.map(e=>e.event).filter(Boolean))].sort();
+  const qL=ocSearch.toLowerCase();
+
+  const filtUsers=users.filter(u=>{
+    if(ocRole&&u.role!==ocRole)return false;
+    if(ocCity&&u.city!==ocCity)return false;
+    if(qL&&!`${u.name} ${u.email} ${u.city} ${u.role} ${u.last_device}`.toLowerCase().includes(qL))return false;
+    return true;
+  });
+  const filtEvents=events.filter(ev=>{
+    if(ocAction&&ev.event!==ocAction)return false;
+    if(qL&&!`${ev.email} ${ev.event} ${JSON.stringify(ev.details||{})} ${ev.device}`.toLowerCase().includes(qL))return false;
+    return true;
+  });
+  const filtSessions=sessions.filter(s=>!qL||`${s.email} ${s.started_at}`.toLowerCase().includes(qL));
+
+  let body='';
+  if(ocTab==='overview'){
+    const topDau=Math.max(...daily.map(d=>Math.max(d.dau,d.visits)),1);
+    const evMap={};events.forEach(e=>evMap[e.event]=(evMap[e.event]||0)+1);
+    const evList=Object.entries(evMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const evTop=Math.max(...evList.map(x=>x[1]),1);
+    const devMap={};users.forEach(u=>{const k=u.last_device||'Unknown';devMap[k]=(devMap[k]||0)+1});
+    const roleMap={};users.forEach(u=>{const k=ROLES[u.role]?.[0]||'Not set';roleMap[k]=(roleMap[k]||0)+1});
+    body=`<div class="oc-grid-2">
+      <div class="card">
+        <div class="row"><h2>14-Day Activity</h2><small>Visits / day</small></div>
+        <div class="bars" style="margin-top:14px">${daily.length?daily.map((d,i)=>`<div class="${i===daily.length-1?'now':''}"><i title="${d.day}: ${d.dau} users, ${d.visits} visits, ${d.events} actions"><b style="height:${d.visits?Math.max(d.visits/topDau*100,12):0}%"></b></i>${String(d.day||'').slice(8)}</div>`).join(''):'<p class="mute">No daily data yet.</p>'}</div>
+      </div>
+      <div class="card">
+        <div class="row"><h2>Top Actions</h2><small>${events.length} logged</small></div>
+        ${evList.length?evList.map(([k,c])=>`<div style="margin-top:9px"><div class="row"><small>${ocBadge(k)}</small><strong style="font-size:12px">${c}</strong></div><div class="track" style="margin:4px 0 0"><b style="width:${Math.round(c/evTop*100)}%"></b></div></div>`).join(''):'<p class="mute" style="margin-top:10px">No activity events yet. Actions will appear live as users interact.</p>'}
+      </div>
+      <div class="card">
+        <h2>Devices &amp; Platforms</h2>
+        ${Object.entries(devMap).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`<div class="line row"><span>${esc(k)}</span><strong>${c}</strong></div>`).join('')||'<p class="mute">No device data yet.</p>'}
+      </div>
+      <div class="card">
+        <h2>User Profiles</h2>
+        ${Object.entries(roleMap).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`<div class="line row"><span>${esc(k)}</span><strong>${c}</strong></div>`).join('')||'<p class="mute">No profiles yet.</p>'}
+      </div>
+    </div>`;
+  }else if(ocTab==='users'){
+    body=`<div class="oc-tools">
+      <input id="oc-q" class="oc-search" placeholder="Search name, email, city, device…" value="${esc(ocSearch)}">
+      <select id="oc-role" class="select-pill"><option value="">All roles</option>${roles.map(r=>`<option value="${esc(r)}" ${ocRole===r?'selected':''}>${esc(ROLES[r]?.[0]||r)}</option>`).join('')}</select>
+      <select id="oc-city" class="select-pill"><option value="">All cities</option>${cities.map(c=>`<option value="${esc(c)}" ${ocCity===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <button type="button" class="oc-btn outline" id="oc-csv">Download CSV</button>
+    </div>
+    <div class="oc-table-wrap"><table class="oc-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>City</th><th>Setup</th><th>Tx / Voice</th><th>Plan</th><th>Visits</th><th>Time</th><th>Device</th><th>Last Active</th></tr></thead>
+      <tbody>${filtUsers.map(u=>`<tr class="click" data-oc-user="${esc(u.email)}">
+        <td><strong>${esc(u.name||'—')}</strong></td>
+        <td>${esc(u.email)}</td>
+        <td>${esc(ROLES[u.role]?.[0]||'—')}</td>
+        <td>${esc(u.city||'—')}</td>
+        <td>${u.setup_complete?'<span class="oc-badge ok">Done</span>':'<span class="oc-badge warn">Pending</span>'}</td>
+        <td><strong>${u.tx_count||0}</strong>${u.voice_count?` <small>(${u.voice_count} 🎙)</small>`:''}</td>
+        <td>${u.budget_set?'<span class="oc-badge pur">B</span> ':''}${u.goal_set?'<span class="oc-badge ok">G</span> ':''}${u.income_set?'<span class="oc-badge">I</span>':''}${!u.budget_set&&!u.goal_set&&!u.income_set?'—':''}</td>
+        <td>${u.visits||0}</td>
+        <td>${dur(+u.total_seconds||0)}</td>
+        <td><small>${esc(u.last_device||'—')}</small></td>
+        <td><small>${when_(u.last_active||u.last_login)}</small></td>
+      </tr>`).join('')||'<tr><td colspan="11" style="text-align:center;color:var(--mute);padding:28px">No matching users.</td></tr>'}</tbody>
+    </table></div>`;
+  }else if(ocTab==='activity'){
+    body=`<div class="oc-tools">
+      <input id="oc-q" class="oc-search" placeholder="Search email, action, details, device…" value="${esc(ocSearch)}">
+      <select id="oc-act" class="select-pill"><option value="">All actions</option>${evTypes.map(ev=>`<option value="${esc(ev)}" ${ocAction===ev?'selected':''}>${esc(OC_LABELS[ev]?.[0]||ev)}</option>`).join('')}</select>
+      <button type="button" class="oc-btn outline" id="oc-csv">Download CSV</button>
+    </div>
+    <div class="oc-table-wrap"><table class="oc-table">
+      <thead><tr><th>Time</th><th>User Email</th><th>Action</th><th>Details</th><th>Device</th></tr></thead>
+      <tbody>${filtEvents.map(ev=>`<tr>
+        <td style="white-space:nowrap"><small>${when_(ev.created_at)}</small></td>
+        <td><strong>${esc(ev.email)}</strong></td>
+        <td>${ocBadge(ev.event)}</td>
+        <td>${esc(ocDetailsText(ev.details))}</td>
+        <td><small>${esc(ev.device||'—')}</small></td>
+      </tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:28px">No activity logged yet.</td></tr>'}</tbody>
+    </table></div>`;
+  }else if(ocTab==='sessions'){
+    body=`<div class="oc-tools">
+      <input id="oc-q" class="oc-search" placeholder="Search email or date…" value="${esc(ocSearch)}">
+      <button type="button" class="oc-btn outline" id="oc-csv">Download CSV</button>
+    </div>
+    <div class="oc-table-wrap"><table class="oc-table">
+      <thead><tr><th>Email</th><th>Started At</th><th>Duration</th></tr></thead>
+      <tbody>${filtSessions.map(s=>`<tr>
+        <td><strong>${esc(s.email)}</strong></td>
+        <td>${when_(s.started_at)}</td>
+        <td><span class="oc-badge pur">${dur(+s.seconds||0)}</span></td>
+      </tr>`).join('')||'<tr><td colspan="3" style="text-align:center;color:var(--mute);padding:28px">No sessions found.</td></tr>'}</tbody>
+    </table></div>`;
+  }
+
+  let drawer='';
+  if(ocSelectedUser){
+    const u=users.find(x=>x.email===ocSelectedUser);
+    if(u){
+      const uEv=events.filter(e=>e.email===u.email).slice(0,50);
+      const uSs=sessions.filter(s=>s.email===u.email).slice(0,25);
+      drawer=`<div class="oc-user-drawer" id="oc-drawer-bg">
+        <div class="oc-drawer-panel">
+          <div class="row" style="margin-bottom:14px">
+            <div><div class="oc-eyebrow">USER DETAILS</div><h2 style="font-size:22px">${esc(u.name||u.email)}</h2><small>${esc(u.email)}</small></div>
+            <button type="button" class="oc-btn" id="oc-drawer-close">Close</button>
+          </div>
+          <div class="oc-kpis" style="grid-template-columns:1fr 1fr;margin-bottom:14px">
+            <div class="oc-kpi"><strong>${u.visits||0}</strong><span>Visits</span></div>
+            <div class="oc-kpi"><strong>${dur(+u.total_seconds||0)}</strong><span>Total Time</span></div>
+            <div class="oc-kpi"><strong>${u.tx_count||0}</strong><span>Transactions</span><small>${u.voice_count||0} voice</small></div>
+            <div class="oc-kpi"><strong>${u.ai_count||0}</strong><span>AI Questions</span></div>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="line row"><span>Role</span><strong>${esc(ROLES[u.role]?.[0]||'—')}</strong></div>
+            <div class="line row"><span>City</span><strong>${esc(u.city||'—')}</strong></div>
+            <div class="line row"><span>Currency / Lang</span><strong>${esc(u.currency||'INR')} · ${esc(u.lang||'en-IN')}</strong></div>
+            <div class="line row"><span>First login</span><strong>${when_(u.first_login)}</strong></div>
+            <div class="line row"><span>Last login</span><strong>${when_(u.last_login)}</strong></div>
+            <div class="line row"><span>Last device</span><strong>${esc(u.last_device||'—')}</strong></div>
+          </div>
+          <h3 style="margin:14px 0 8px">Recent Activity (${uEv.length})</h3>
+          <div class="card">${uEv.map(e=>`<div class="line row"><span>${ocBadge(e.event)} <small>${esc(ocDetailsText(e.details))}</small></span><small>${when_(e.created_at)}</small></div>`).join('')||'<p class="mute" style="margin:0">No tracked events yet.</p>'}</div>
+          <h3 style="margin:14px 0 8px">Recent Logins (${uSs.length})</h3>
+          <div class="card">${uSs.map(s=>`<div class="line row"><span>${when_(s.started_at)}</span><strong>${dur(+s.seconds||0)}</strong></div>`).join('')||'<p class="mute" style="margin:0">No sessions yet.</p>'}</div>
+        </div>
+      </div>`;
+    }
+  }
+
+  el.innerHTML=`<div class="oc-wrap">
+    <div class="oc-head">
+      <div>
+        <div class="oc-eyebrow">OWNER CONSOLE</div>
+        <h1>Everything on Monevo</h1>
+        <small>As of ${when_(ocData.generated_at)} · ${esc(me?.email||OWNER)} · ${ocLegacy?'Basic View':'Password-protected'}</small>
+      </div>
+      <div class="oc-actions">
+        <button type="button" class="oc-btn outline" id="oc-refresh">Refresh</button>
+        ${ocLegacy?'':'<button type="button" class="oc-btn outline" id="oc-lock">Lock</button>'}
+        <button type="button" class="oc-btn" id="oc-close">Close</button>
+      </div>
+    </div>
+
+    ${ocLegacy?'<div class="oc-banner">Running in Basic View (logins &amp; time only). Paste <code>supabase_owner_console.sql</code> in Supabase SQL Editor to unlock password protection, full user profiles, daily trends, and the live activity log.</div>':''}
+
+    <div class="oc-kpis">
+      <div class="oc-kpi"><strong>${S0.total_users||0}</strong><span>Accounts</span></div>
+      <div class="oc-kpi"><strong>${S0.active_today||0}</strong><span>Active Today</span></div>
+      <div class="oc-kpi"><strong>${S0.active_7d||0}</strong><span>Active This Week</span></div>
+      <div class="oc-kpi"><strong>${S0.total_sessions||0}</strong><span>Total Logins</span></div>
+      <div class="oc-kpi"><strong>${dur(+S0.total_seconds||0)}</strong><span>Total Time</span><small>avg ${S0.total_sessions?dur(Math.round((+S0.total_seconds||0)/S0.total_sessions)):'0 sec'}/visit</small></div>
+      <div class="oc-kpi"><strong>${S0.total_tx||0}</strong><span>Transactions</span></div>
+      <div class="oc-kpi"><strong>${S0.setup_completed||0}</strong><span>Setup Done</span></div>
+      <div class="oc-kpi"><strong>${S0.total_events||0}</strong><span>Tracked Actions</span></div>
+    </div>
+
+    <div class="oc-tabs">
+      ${[['overview','Overview'],['users','Users & logins'],['activity','Activity log'],['sessions','Sessions']].map(([k,lbl])=>`<button type="button" class="oc-tab ${ocTab===k?'active':''}" data-oc-tab="${k}">${lbl}</button>`).join('')}
+    </div>
+    ${body}
+  </div>${drawer}`;
+
+  $('#oc-close').onclick=ocClose;
+  if($('#oc-lock'))$('#oc-lock').onclick=ocLock;
+  $('#oc-refresh').onclick=()=>ocLegacy?ocLoadLegacy():ocFetchFull(ocPass);
+  el.querySelectorAll('[data-oc-tab]').forEach(b=>b.onclick=()=>{ocTab=b.dataset.ocTab;ocRenderDashboard()});
+  el.querySelectorAll('[data-oc-user]').forEach(r=>r.onclick=()=>{ocSelectedUser=r.dataset.ocUser;ocRenderDashboard()});
+  if($('#oc-drawer-close'))$('#oc-drawer-close').onclick=()=>{ocSelectedUser=null;ocRenderDashboard()};
+  if($('#oc-drawer-bg'))$('#oc-drawer-bg').onclick=e=>{if(e.target.id==='oc-drawer-bg'){ocSelectedUser=null;ocRenderDashboard()}};
+  if($('#oc-q'))$('#oc-q').oninput=e=>{const pos=e.target.selectionStart;ocSearch=e.target.value;ocRenderDashboard();const n=$('#oc-q');if(n){n.focus();n.setSelectionRange(pos,pos)}};
+  if($('#oc-role'))$('#oc-role').onchange=e=>{ocRole=e.target.value;ocRenderDashboard()};
+  if($('#oc-city'))$('#oc-city').onchange=e=>{ocCity=e.target.value;ocRenderDashboard()};
+  if($('#oc-act'))$('#oc-act').onchange=e=>{ocAction=e.target.value;ocRenderDashboard()};
+  if($('#oc-csv'))$('#oc-csv').onclick=()=>{
+    if(ocTab==='users')ocDownloadCSV('monevo-users-'+ago(0)+'.csv',['Name','Email','Role','City','Setup','Tx','Voice','AI','Visits','Seconds','Device','Last Active'],filtUsers.map(u=>[u.name,u.email,u.role,u.city,u.setup_complete,u.tx_count,u.voice_count,u.ai_count,u.visits,u.total_seconds,u.last_device,u.last_active||u.last_login]));
+    else if(ocTab==='activity')ocDownloadCSV('monevo-activity-'+ago(0)+'.csv',['Time','Email','Action','Details','Device'],filtEvents.map(ev=>[ev.created_at,ev.email,ev.event,ocDetailsText(ev.details),ev.device]));
+    else if(ocTab==='sessions')ocDownloadCSV('monevo-sessions-'+ago(0)+'.csv',['Email','Started At','Seconds'],filtSessions.map(s=>[s.email,s.started_at,s.seconds]));
+  };
+}
 async function ownerConsole(){
-  const [a,b]=await Promise.all([SB.rpc('owner_report'),SB.from('sessions').select('email,started_at,seconds').order('started_at',{ascending:false}).limit(50)]);
-  if(a.error||b.error)return toast('Could not load the console. Check the SQL setup.');
-  const d=$('#dlg'),line=(h,sub)=>`<div class="line"><strong>${esc(h)}</strong><br><small>${sub}</small></div>`;
-  d.innerHTML=`<form method="dialog"><h2>Owner console</h2><p class="mute">${a.data.length} users</p>${a.data.map(u=>line(u.email,`${u.visits} visits, ${dur(+u.seconds)} total, last ${when_(u.last_login)}`)).join('')}<h2 style="margin-top:16px">Recent visits</h2>${b.data.map(v=>line(v.email,`${when_(v.started_at)}, ${dur(v.seconds)}`)).join('')}<div class="actions"><button class="btn pri">Close</button></div></form>`;
-  d.onclose=null;d.showModal();
+  if(!me||me.email.toLowerCase()!==OWNER)return toast('Owner access only.');
+  if(ocPass)return ocFetchFull(ocPass);
+  ocRenderLock('');
 }
 
 /* Touch & mouse swipe handler for the 7-day Home date slider */
