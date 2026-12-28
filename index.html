@@ -772,6 +772,114 @@ input::-webkit-inner-spin-button{appearance:none}
   position:fixed;inset:0;z-index:50;background:var(--outer);
   display:flex;justify-content:center;overflow:auto;
 }
+/* PREMIUM INSIGHTS SUITE */
+.pro-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(135deg,#7C53F2,#C084FC);color:#fff;
+  font-size:9.5px;font-weight:800;letter-spacing:.08em;
+  padding:3px 8px;border-radius:99px;vertical-align:middle;
+}
+.score-hero{
+  background:linear-gradient(145deg,#131022 0%,#26184D 58%,#161229 100%);
+  color:#fff;border-radius:26px;padding:19px 18px;
+  border:1px solid rgba(196,164,255,.28);box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;margin-bottom:14px;
+}
+.score-hero::before{
+  content:"";position:absolute;top:-50%;right:-20%;width:70%;height:190%;
+  background:radial-gradient(circle,rgba(167,128,255,.28) 0%,transparent 65%);
+  pointer-events:none;
+}
+.score-top{display:flex;align-items:center;gap:15px;position:relative;z-index:1}
+.score-ring{width:92px;height:92px;position:relative;flex:none;display:grid;place-items:center}
+.score-ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.score-ring-mid{position:absolute;text-align:center;line-height:1}
+.score-ring-mid strong{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em}
+.score-ring-mid span{font-size:10.5px;font-weight:700;color:#C8B3FF;display:block;margin-top:2px}
+.score-copy{flex:1;min-width:0}
+.score-copy small{color:rgba(255,255,255,.65);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.score-copy h2{font-size:19px;margin:3px 0 5px;color:#fff;display:flex;align-items:center;gap:7px}
+.score-grade{background:rgba(192,132,252,.22);border:1px solid rgba(192,132,252,.45);color:#E9D5FF;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.score-copy p{margin:0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.8)}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
+.pillar small{display:flex;justify-content:space-between;color:rgba(255,255,255,.72);font-size:11px;margin-bottom:4px}
+.pillar b{color:#fff;font-weight:700}
+.pillar-track{height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.pillar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#A78BFA,#34D399)}
+
+.leak-list{display:flex;flex-direction:column;gap:9px}
+.leak-card{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--purple);
+  border-radius:18px;padding:12px 13px;box-shadow:var(--shadow);
+}
+.leak-card.high{border-left-color:var(--neg)}
+.leak-card.warn{border-left-color:var(--warn)}
+.leak-card.good{border-left-color:var(--pos)}
+.leak-card .grow strong{display:block;font-size:13.5px;font-weight:700;margin-bottom:2px}
+.leak-card .grow small{display:block;font-size:11.5px;line-height:1.4;color:var(--mute)}
+.leak-impact{
+  flex:none;font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;
+  background:var(--purple-soft);color:var(--purple-d);white-space:nowrap;
+}
+.leak-card.high .leak-impact{background:var(--neg-soft);color:var(--neg)}
+.leak-card.warn .leak-impact{background:var(--warn-soft);color:var(--warn)}
+.leak-card.good .leak-impact{background:var(--pos-soft);color:var(--pos)}
+:root[data-theme=dark] .leak-card.info .leak-impact{color:var(--purple-l)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .leak-card.info .leak-impact{color:var(--purple-l)}}
+
+.kpi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.kpi-box{background:var(--card-2);border-radius:14px;padding:9px 8px;text-align:center}
+.kpi-box small{display:block;font-size:10px;font-weight:600;color:var(--mute)}
+.kpi-box strong{display:block;font-size:13.5px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+
+.trend-svg{width:100%;height:132px;display:block;margin-top:8px}
+.split-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:10px 0 12px;background:var(--card-2)}
+.split-bar b{display:block;height:100%;border-radius:4px;min-width:4px}
+.split-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.split-item{background:var(--card-2);border-radius:14px;padding:9px 10px}
+.split-item small{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700}
+.split-item strong{display:block;font-size:14.5px;font-weight:800;margin-top:3px}
+.split-item span{display:block;font-size:10px;color:var(--mute);margin-top:1px}
+
+.leader-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-top:1px solid var(--line);
+}
+.leader-row:first-of-type{border-top:0;padding-top:4px}
+.leader-rank{
+  width:24px;height:24px;border-radius:8px;flex:none;
+  background:var(--card-2);color:var(--mute);
+  display:grid;place-items:center;font-size:11px;font-weight:800;
+}
+.leader-rank.top{background:var(--purple-soft);color:var(--purple-d)}
+.leader-row .grow strong{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leader-row .grow small{display:block;font-size:11px;color:var(--mute)}
+.leader-row .r{text-align:right;flex:none}
+.leader-row .r strong{display:block;font-size:13.5px;font-weight:800}
+.leader-row .r small{display:block;font-size:10.5px;color:var(--mute)}
+
+.sim-card{
+  background:linear-gradient(145deg,var(--purple-tint),var(--card));
+  border:1.5px solid color-mix(in srgb,var(--purple) 28%,transparent);
+  border-radius:22px;padding:15px;box-shadow:var(--shadow);
+}
+.sim-slider{
+  width:100%;height:7px;border-radius:99px;background:var(--line);
+  appearance:none;-webkit-appearance:none;outline:0;margin:12px 0 14px;padding:0;border:0;
+}
+.sim-slider::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--purple);border:3px solid #fff;box-shadow:0 3px 10px rgba(124,83,242,.45);cursor:pointer;
+}
+.sim-slider::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--purple);border:3px solid #fff;box-shadow:0 3px 10px rgba(124,83,242,.45);cursor:pointer;
+}
+.cal-legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:8px;font-size:10px;color:var(--mute)}
+.cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
 .g-shell{
   width:min(100%,440px);min-height:100dvh;background:var(--bg);
   display:flex;flex-direction:column;justify-content:space-between;
@@ -1084,75 +1192,390 @@ function budgetCard(){
     <small>${over?'Spent '+money(v)+' so far':(safe>=0?money(safe)+' safe to spend today':money(-safe)+' over today’s share')}</small>
   </div>`;
 }
-function lastsCard(){
-  const inc=income(),sp=spent(),bal=inc-sp,n=new Date(),pace=sp/n.getDate();
-  if(!inc||!pace)return '';
-  const end=new Date(n);end.setDate(n.getDate()+Math.floor(Math.max(bal,0)/pace));
-  const msg=bal<=0?'This month’s money is used up.':end.getMonth()!==n.getMonth()?'At this pace, your money lasts the whole month.':'At this pace, your money runs out around '+fmt(day(end))+'.';
-  return `<div class="card" style="margin-top:10px;padding:11px 14px;background:var(--purple-tint);border-color:transparent"><strong style="font-size:12.5px;color:var(--purple-d)">${msg}</strong></div>`;
+/* ============ PREMIUM INSIGHTS ENGINE ============ */
+const NEED_CATS=new Set(['Bills','Groceries','Study','Health','Travel']);
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const normItem=x=>{
+  const t=(x.note||'').toLowerCase().replace(/₹|\$|\brs\.?|\b(cash|upi|card|bank|gpay|phonepe|paytm|yesterday|today|spent|paid|for|on|by|via|using|rupees?)\b|\d+(\.\d+)?k?/gi,' ').replace(/\s+/g,' ').trim();
+  return t?t[0].toUpperCase()+t.slice(1):nm(x.cat);
+};
+const monthlyFixed=()=>{
+  const fx=(S.profile?.fixedExpenses||[]).reduce((a,e)=>a+(+e.amount||0)*(e.frequency==='weekly'?52/12:e.frequency==='quarterly'?1/3:e.frequency==='yearly'?1/12:1),0);
+  const rc=(S.rec||[]).reduce((a,e)=>a+(+e.amt||0),0);
+  return fx+rc;
+};
+const sipFuture=(pmt,annualRate,years)=>{
+  const r=annualRate/12,n=years*12;
+  return pmt>0?Math.round(pmt*((Math.pow(1+r,n)-1)/r)*(1+r)):0;
+};
+const weekdayAvg=arr=>{
+  const labels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const totals=[0,0,0,0,0,0,0],counts=[0,0,0,0,0,0,0];
+  const dayMap={};
+  arr.forEach(x=>{dayMap[x.date]=(dayMap[x.date]||0)+(+x.amt||0)});
+  Object.entries(dayMap).forEach(([dt,val])=>{
+    const idx=(new Date(dt+'T12:00').getDay()+6)%7;
+    totals[idx]+=val;counts[idx]++;
+  });
+  const avgs=labels.map((l,i)=>[l,counts[i]?Math.round(totals[i]/counts[i]):0,totals[i],counts[i]]);
+  const wknd=[5,6].reduce((s,i)=>s+totals[i],0),wkndN=[5,6].reduce((s,i)=>s+counts[i],0);
+  const wkdy=[0,1,2,3,4].reduce((s,i)=>s+totals[i],0),wkdyN=[0,1,2,3,4].reduce((s,i)=>s+counts[i],0);
+  return {avgs,wkndAvg:wkndN?Math.round(wknd/wkndN):0,wkdyAvg:wkdyN?Math.round(wkdy/wkdyN):0};
+};
+function calcStreaks(mExp){
+  const n=new Date(),today=ago(0),dCount=n.getDate();
+  const spentDays=new Set(mExp.map(x=>x.date));
+  let cur=0,best=0,run=0;
+  for(let i=1;i<=dCount;i++){
+    const iso=today.slice(0,8)+String(i).padStart(2,'0');
+    if(!spentDays.has(iso)){run++;if(run>best)best=run}else run=0;
+  }
+  for(let i=dCount;i>=1;i--){
+    const iso=today.slice(0,8)+String(i).padStart(2,'0');
+    if(!spentDays.has(iso))cur++;else break;
+  }
+  return {cur,best,free:dCount-spentDays.size};
 }
-function fun(){
-  const m=between(from('month'),ago(0));if(!m.length)return '';
-  const t=sum(m),[cat,cv]=group(m,'cat')[0],d=dow();
-  const week=sum(between(ago(d),ago(0))),prev=sum(between(ago(d+7),ago(7))),diff=week-prev;
-  const [one,many,price]=[['samosa','samosas',20],['chai','chais',15],['movie ticket','movie tickets',200],['vada pav','vada pavs',20]][new Date().getDate()%4];
-  const count=Math.floor(t/price);
-  const card=(h,s)=>`<div class="fact"><h2>${h}</h2><small>${s}</small></div>`;
-  return `<div class="row sec"><h2>Today’s money trivia</h2></div><div class="facts">
-    ${card(count.toLocaleString('en-IN')+' '+(count===1?one:many),`This month’s ${money(t)} at about ${money(price)} each`)}
-    ${card(nm(cat)+' leads',Math.round(cv/t*100)+'% of this month, '+money(cv))}
-    ${prev?card(money(Math.abs(diff))+(diff>0?' more':' less'),'Than the same days last week'):''}
+
+function healthScoreData(mExp,prevArr,incM,expM){
+  const n=new Date(),days=mlen(),elapsed=Math.max(1,n.getDate()),bud=+S.budget.All||0;
+  // 1. Savings Rate (30 pts)
+  let p1=18,s1Hint='Add income';
+  if(incM>0){
+    const rate=(incM-expM)/incM;
+    p1=Math.round(clamp(rate/0.25*30,0,30));
+    s1Hint=Math.round(rate*100)+'% saved';
+  }
+  // 2. Budget / Pace Adherence (25 pts)
+  let p2=15,s2Hint='No budget';
+  if(bud>0){
+    const ratio=expM/(bud*elapsed/days);
+    p2=ratio<=0.9?25:ratio<=1?21:ratio<=1.15?14:Math.round(clamp(25-(ratio-1)*45,0,12));
+    s2Hint=ratio<=1?Math.round((1-ratio)*100)+'% under':Math.round((ratio-1)*100)+'% over';
+  }else if(prevArr.length){
+    const pr=sum(prevArr);
+    const ratio=pr>0?expM/pr:1;
+    p2=ratio<=0.95?23:ratio<=1.05?18:ratio<=1.2?12:6;
+    s2Hint=ratio<=1?'Better pace':'Higher pace';
+  }
+  // 3. Spending Consistency & No-Spend Discipline (25 pts)
+  const {free}=calcStreaks(mExp);
+  const byDay=Object.values(Object.fromEntries(group(mExp,'date')));
+  let volScore=12;
+  if(byDay.length>=3){
+    const mean=sum(byDay.map(amt=>({amt})))/byDay.length;
+    const sd=Math.sqrt(byDay.reduce((s,v)=>s+Math.pow(v-mean,2),0)/byDay.length);
+    const cv=mean>0?sd/mean:0;
+    volScore=Math.round(clamp(15-(cv-0.4)*8,4,15));
+  }
+  const freeScore=Math.round(clamp(free/elapsed*14,0,10));
+  const p3=clamp(volScore+freeScore,0,25);
+  // 4. Fixed Commitment Load (20 pts)
+  const fixedM=monthlyFixed();
+  let p4=13,s4Hint='No fixed';
+  if(incM>0&&fixedM>0){
+    const load=fixedM/incM;
+    p4=load<=0.45?20:load<=0.6?15:load<=0.75?10:5;
+    s4Hint=Math.round(load*100)+'% of inc';
+  }else if(fixedM===0&&incM>0){p4=18;s4Hint='Lean load'}
+  const score=clamp(p1+p2+p3+p4,0,100);
+  const grade=score>=88?'A+':score>=78?'A':score>=65?'B':score>=50?'C':'D';
+  const verdict=score>=80?'Elite discipline. Your savings pace and spending stability are beating benchmarks.':
+    score>=65?'Solid momentum. Trim 1–2 high-velocity leaks to unlock an A grade.':
+    score>=50?'Watch out — small leaks or budget pace drift are eating your cushion.':
+    'Red alert. Burn rate is outpacing your plan — review the leaks below first.';
+  return {
+    score,grade,verdict,
+    pillars:[
+      ['Savings Rate',p1,30,s1Hint],
+      ['Budget Pace',p2,25,s2Hint],
+      ['Consistency',p3,25,free+' quiet d'],
+      ['Fixed Load',p4,20,s4Hint]
+    ]
+  };
+}
+
+function smartAlerts(a,prevArr,cats,prevByCat,incM,expM){
+  const alerts=[],bud=+S.budget.All||0,n=new Date(),days=mlen(),elapsed=Math.max(1,n.getDate());
+  const mult=per==='week'?52:per==='month'?12:1;
+
+  // 1. Budget Breach Forecast
+  if(bud>0&&expM>0){
+    const burn=expM/elapsed,proj=burn*days;
+    if(expM>bud){
+      alerts.push({sev:'high',title:'Monthly budget breached',sub:`You’re ${money(expM-bud)} over ${money(bud)} with ${days-elapsed} days left. Pause discretionary spends.`,impact:'Over '+money(expM-bud),w:expM-bud+5000});
+    }else if(proj>bud){
+      const breachDay=Math.min(days,Math.ceil(bud/burn));
+      const bIso=ago(0).slice(0,8)+String(breachDay).padStart(2,'0');
+      alerts.push({sev:'high',title:'Budget runs out around '+fmt(bIso),sub:`Current burn (${money(Math.round(burn))}/day) hits ${money(bud)} early. Cut daily spend to ${money(Math.floor((bud-expM)/Math.max(1,days-elapsed)))}/day.`,impact:'+'+money(Math.round(proj-bud))+' over',w:proj-bud+3000});
+    }
+  }
+
+  // 2. Silent Spend Leak (small repeated purchases <= 250, >= 3 times)
+  const smallMap={};
+  a.filter(x=>x.amt<=250).forEach(x=>{
+    const k=normItem(x);
+    (smallMap[k]||=[]).push(x.amt);
+  });
+  const topLeak=Object.entries(smallMap).filter(([,vs])=>vs.length>=3).map(([k,vs])=>({k,count:vs.length,total:sum(vs.map(amt=>({amt})))})).sort((x,y)=>y.total-x.total)[0];
+  if(topLeak){
+    const yr=Math.round(topLeak.total*mult);
+    alerts.push({sev:'warn',title:`Silent leak: ${topLeak.k}`,sub:`${topLeak.count} small buys totaling ${money(topLeak.total)} this ${per}. At this pace that’s ${money(yr)}/year.`,impact:money(yr)+'/yr',w:topLeak.total*2});
+  }
+
+  // 3. Biggest Category Velocity Spike vs previous period
+  const spikes=cats.map(([k,v])=>{
+    const pv=prevByCat[k]||0,diff=v-pv,pct=pv>0?Math.round((v/pv-1)*100):0;
+    return {k,v,pv,diff,pct};
+  }).filter(x=>x.pv>0&&x.pct>=20&&x.diff>=100).sort((x,y)=>y.diff-x.diff);
+  if(spikes[0]){
+    const s=spikes[0];
+    alerts.push({sev:'high',title:`${nm(s.k)} spiked +${s.pct}%`,sub:`Up from ${money(s.pv)} to ${money(s.v)} vs previous ${per} (${money(s.diff)} extra).`,impact:'+'+money(s.diff),w:s.diff+1500});
+  }
+
+  // 4. Weekend vs Weekday Multiplier
+  const wd=weekdayAvg(a);
+  if(wd.wkdyAvg>0&&wd.wkndAvg>=wd.wkdyAvg*1.35){
+    const ratio=(wd.wkndAvg/wd.wkdyAvg).toFixed(1);
+    alerts.push({sev:'warn',title:`Weekend spend is ${ratio}× weekdays`,sub:`Avg ${money(wd.wkndAvg)}/day on Sat–Sun vs ${money(wd.wkdyAvg)}/day Mon–Fri.`,impact:ratio+'× rate',w:(wd.wkndAvg-wd.wkdyAvg)*4});
+  }
+
+  // 5. Fixed + Recurring Drain
+  const fixedM=monthlyFixed();
+  if(fixedM>0&&incM>0){
+    const share=Math.round(fixedM/incM*100);
+    alerts.push({sev:share>60?'high':'info',title:`Fixed bills take ${share}% of income`,sub:`${money(Math.round(fixedM))}/mo committed (${money(Math.round(fixedM*12))}/yr) before discretionary spending.`,impact:share+'% load',w:fixedM});
+  }
+
+  // 6. Goal Accelerator Opportunity
+  if(S.goal&&S.goal.target>(S.goal.saved||0)&&cats[0]){
+    const saveMo=Math.round(cats[0][1]*(per==='week'?4.3:per==='year'?1/12:1)*0.15);
+    if(saveMo>=100){
+      const need=S.goal.target-(S.goal.saved||0);
+      const curMo=Math.max(1,(incM-expM)>0?(incM-expM):(S.profile?.monthlySaving||saveMo));
+      const daysSaved=Math.max(1,Math.round((need/curMo-need/(curMo+saveMo))*30));
+      alerts.push({sev:'good',title:`Reach ${S.goal.name} sooner`,sub:`Cutting ${nm(cats[0][0])} by 15% frees ${money(saveMo)}/mo — ${daysSaved>365?'1+ yr':daysSaved===1?'1 day':daysSaved+' days'} faster.`,impact:'−'+Math.min(daysSaved,365)+'d',w:saveMo*1.5});
+    }
+  }
+
+  // 7. Category Win (down >= 15%)
+  const wins=cats.map(([k,v])=>{
+    const pv=prevByCat[k]||0,diff=pv-v,pct=pv>0?Math.round((1-v/pv)*100):0;
+    return {k,v,pv,diff,pct};
+  }).filter(x=>x.pv>0&&x.pct>=15&&x.diff>=100).sort((x,y)=>y.diff-x.diff);
+  if(wins[0]){
+    const w=wins[0];
+    alerts.push({sev:'good',title:`Win: ${nm(w.k)} down ${w.pct}%`,sub:`You saved ${money(w.diff)} compared with the previous ${per}.`,impact:'−'+money(w.diff),w:w.diff});
+  }
+
+  // 8. Cash / Concentration Blindspot
+  const tot=sum(a);
+  if(tot>0){
+    const cashV=sum(a.filter(x=>x.acc==='Cash'));
+    if(cashV/tot>=0.45&&cashV>=300){
+      alerts.push({sev:'info',title:`${Math.round(cashV/tot*100)}% spent in Cash`,sub:`Cash spends (${money(cashV)}) are easiest to lose track of. Keep logging instantly via mic.`,impact:Math.round(cashV/tot*100)+'% cash',w:cashV*0.7});
+    }else if(cats[0]&&cats[0][1]/tot>=0.45&&cats.length>=2){
+      alerts.push({sev:'info',title:`${nm(cats[0][0])} drives ${Math.round(cats[0][1]/tot*100)}% of spend`,sub:`High concentration in one category means a small cut here delivers the biggest impact.`,impact:Math.round(cats[0][1]/tot*100)+'% share',w:cats[0][1]*0.5});
+    }
+  }
+
+  return alerts.sort((x,y)=>y.w-x.w).slice(0,5);
+}
+
+function burnRateCard(mExp,incM){
+  const n=new Date(),today=ago(0),days=mlen(),elapsed=Math.max(1,n.getDate());
+  const byDay={};
+  mExp.forEach(x=>{byDay[+x.date.slice(8)]=(byDay[+x.date.slice(8)]||0)+(+x.amt||0)});
+  let cum=0;const actualPts=[];
+  for(let i=1;i<=elapsed;i++){cum+=byDay[i]||0;actualPts.push([i,cum])}
+  const total=cum,burn=total/elapsed,proj=Math.round(burn*days);
+  const bud=+S.budget.All||0;
+  const targetEnd=bud||Math.max(proj*1.05,incM||0,1);
+  const maxY=Math.max(proj,targetEnd,total,1)*1.12;
+  const W=340,H=124,PL=8,PR=10,PT=12,PB=22;
+  const sx=d=>PL+((d-1)/Math.max(1,days-1))*(W-PL-PR);
+  const sy=v=>H-PB-(v/maxY)*(H-PT-PB);
+  const actPath=actualPts.map(([d,v],i)=>`${i?'L':'M'}${sx(d).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  const areaPath=`${actPath} L${sx(elapsed).toFixed(1)},${sy(0).toFixed(1)} L${sx(1).toFixed(1)},${sy(0).toFixed(1)} Z`;
+  const lastX=sx(elapsed),lastY=sy(total),endX=sx(days),endY=sy(proj);
+  const safeDay=bud>0?Math.max(0,Math.floor((bud-total)/Math.max(1,days-elapsed))):Math.round(burn);
+  const runway=incM>0&&burn>0?Math.floor(Math.max(0,incM-total)/burn):null;
+  const {cur,best}=calcStreaks(mExp);
+  const over=bud>0&&proj>bud;
+
+  return `<div class="card">
+    <div class="row">
+      <div><h2>Burn Rate &amp; Forecast</h2><small>Cumulative spend vs ${bud?'budget pace':'trend'}</small></div>
+      <span class="delta-badge ${over?'up':'down'}">${over?'Above pace':'On track'}</span>
+    </div>
+    <svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Burn rate trend chart">
+      <defs>
+        <linearGradient id="burnGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8458F6" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#8458F6" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="${PL}" y1="${sy(0).toFixed(1)}" x2="${W-PR}" y2="${sy(0).toFixed(1)}" stroke="var(--line)" stroke-width="1"/>
+      ${bud>0?`<line x1="${sx(1).toFixed(1)}" y1="${sy(0).toFixed(1)}" x2="${endX.toFixed(1)}" y2="${sy(bud).toFixed(1)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>`:''}
+      <path d="${areaPath}" fill="url(#burnGrad)"/>
+      <path d="${actPath}" fill="none" stroke="var(--purple)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${elapsed<days?`<line x1="${lastX.toFixed(1)}" y1="${lastY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="${over?'var(--neg)':'var(--purple-l)'}" stroke-width="2" stroke-dasharray="4 4"/>`:''}
+      <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="4.5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
+      ${elapsed<days?`<circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="4" fill="#fff" stroke="${over?'var(--neg)':'var(--purple)'}" stroke-width="2.2"/>`:''}
+      <text x="${PL}" y="${H-5}" font-size="9.5" fill="var(--mute)" font-weight="600">Day 1</text>
+      <text x="${lastX.toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="9.5" fill="var(--purple)" font-weight="700">Today</text>
+      <text x="${W-PR}" y="${H-5}" text-anchor="end" font-size="9.5" fill="var(--mute)" font-weight="600">Day ${days}</text>
+    </svg>
+    <div class="kpi-3">
+      <div class="kpi-box"><small>Daily Burn</small><strong>${money(Math.round(burn))}</strong></div>
+      <div class="kpi-box"><small>Month-End Est</small><strong style="color:${over?'var(--neg)':'var(--text)'}">${money(proj)}</strong></div>
+      <div class="kpi-box"><small>${bud>0?'Safe / Day':'Runway'}</small><strong>${bud>0?money(safeDay):(runway!==null?runway+'d':'—')}</strong></div>
+    </div>
+    <div class="row" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">
+      <small>No-spend streak: <strong style="color:var(--text)">${cur}d</strong> (best ${best}d)</small>
+      <small>${incM>0&&burn>0?(runway>=days-elapsed?'Lasts whole month':'Runs out ~'+fmt(shiftDate(today,runway))):elapsed+' days tracked'}</small>
+    </div>
   </div>`;
 }
 
-/* Signature card (Report / Insights) */
-function signature(){
-  const m=between(from('month'),ago(0));if(!m.length)return '';
-  const n=new Date(),total=sum(m),days=mlen(),first=out().map(x=>x.date).sort()[0];
-  const start=first>from('month')?+first.slice(8):1;
-  const elapsed=Math.max(1,n.getDate()-start+1);
-  const free=Math.max(0,elapsed-new Set(m.map(x=>x.date)).size);
-  const big=m.reduce((a,x)=>x.amt>a.amt?x:a);
-  const f=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
-  return `<section class="sig">
-    <h2>${ic('sparkle')} Monevo Signature</h2>
-    <small>Likely spend by month end</small>
-    <strong>${money(Math.round(total/elapsed*(days-start+1)))}</strong>
-    <div class="sig-row">${f('Daily average',money(Math.round(total/elapsed)))}${f('No-spend days',free)}${f('Biggest spend',money(big.amt))}</div>
-  </section>`;
+function allocationCard(a,incM,expM){
+  const needs=sum(a.filter(x=>NEED_CATS.has(x.cat)));
+  const wants=sum(a.filter(x=>!NEED_CATS.has(x.cat)));
+  const useInc=per==='month'&&incM>0;
+  const saved=useInc?Math.max(0,incM-expM):0;
+  const denom=useInc?incM:Math.max(1,needs+wants);
+  const nP=Math.round(needs/denom*100),wP=Math.round(wants/denom*100),sP=useInc?Math.max(0,100-nP-wP):0;
+  let note='Log expenses across categories to benchmark against the 50/30/20 rule.';
+  if(useInc){
+    if(sP>=20&&wP<=35)note='Balanced! Your savings meet or beat the 20% benchmark.';
+    else if(wP>30)note=`Wants are ${wP-30}% above target. Shifting ${money(Math.round(incM*(wP-30)/100))} to savings hits 50/30/20.`;
+    else if(nP>50)note=`Needs absorb ${nP}% of income — check fixed bills for optimization.`;
+  }else if(needs+wants>0){
+    note=`${nP}% went to Essentials (Needs) vs ${wP}% to Lifestyle (Wants). Add income for Savings %.`;
+  }
+  return `<div class="card">
+    <div class="row"><h2>50 / 30 / 20 Split</h2><small>${useInc?'vs monthly income':'Needs vs Wants'}</small></div>
+    <div class="split-bar">
+      <b style="flex:${Math.max(nP,needs?2:0)};background:#2D9CFF"></b>
+      <b style="flex:${Math.max(wP,wants?2:0)};background:#FF8A2B"></b>
+      ${useInc?`<b style="flex:${Math.max(sP,saved?2:0)};background:#16A34A"></b>`:''}
+    </div>
+    <div class="split-legend" style="grid-template-columns:${useInc?'repeat(3,1fr)':'1fr 1fr'}">
+      <div class="split-item"><small><i class="dot" style="background:#2D9CFF;margin:0"></i>Needs</small><strong>${nP}%</strong><span>${money(needs)} · ideal 50%</span></div>
+      <div class="split-item"><small><i class="dot" style="background:#FF8A2B;margin:0"></i>Wants</small><strong>${wP}%</strong><span>${money(wants)} · ideal 30%</span></div>
+      ${useInc?`<div class="split-item"><small><i class="dot" style="background:#16A34A;margin:0"></i>Saved</small><strong>${sP}%</strong><span>${money(saved)} · ideal 20%</span></div>`:''}
+    </div>
+    <small style="display:block;margin-top:9px;line-height:1.4">${esc(note)}</small>
+  </div>`;
 }
 
-/* Plain-life story + spending heatmap calendar */
-function story(a,t){
-  const now=new Date(),today=ago(0),first=out().map(x=>x.date).sort()[0],m=between(from('month'),today),mt=sum(m);
+function dayRhythmCard(a){
+  const wd=weekdayAvg(a);
+  const top=Math.max(...wd.avgs.map(x=>x[1]),1);
+  const activeDays=wd.avgs.filter(x=>x[1]>0);
+  const peak=activeDays.sort((x,y)=>y[1]-x[1])[0];
+  const calm=activeDays.sort((x,y)=>x[1]-y[1])[0];
+  return `<div class="card">
+    <div class="row">
+      <div><h2>Spending Rhythm</h2><small>Average spend by weekday</small></div>
+      ${wd.wkdyAvg>0&&wd.wkndAvg>0?`<span class="delta-badge ${wd.wkndAvg>wd.wkdyAvg*1.2?'up':'down'}">Wknd ${(wd.wkndAvg/wd.wkdyAvg).toFixed(1)}×</span>`:''}
+    </div>
+    <div class="bars">${wd.avgs.map(([l,v])=>`<div class="${peak&&l===peak[0]?'now':v===top&&v>0?'max':''}"><i title="${money(v)}/day"><b style="height:${v?Math.max(v/top*100,12):0}%"></b></i>${l}</div>`).join('')}</div>
+    <div class="kpi-3" style="grid-template-columns:1fr 1fr;margin-top:10px">
+      <div class="kpi-box"><small>Peak Day</small><strong>${peak?peak[0]+' · '+money(peak[1]):'—'}</strong></div>
+      <div class="kpi-box"><small>Calmest Day</small><strong>${calm?calm[0]+' · '+money(calm[1]):'—'}</strong></div>
+    </div>
+  </div>`;
+}
+
+function habitsAndTopCard(a,total){
+  const map={};
+  a.forEach(x=>{const k=normItem(x);(map[k]||={k,n:0,sum:0}).n++;map[k].sum+=+x.amt||0});
+  const mult=per==='week'?52:per==='month'?12:1;
+  const habits=Object.values(map).filter(h=>h.n>=2).sort((x,y)=>y.sum-x.sum).slice(0,4);
+  const top5=[...a].sort((x,y)=>y.amt-x.amt).slice(0,5);
+  return `${habits.length?`<div class="row sec"><h2>Top Repeat Habits</h2><small>Annualized</small></div>
+    <div class="card">${habits.map((h,i)=>`<div class="leader-row">
+      <i class="leader-rank ${i===0?'top':''}">${i+1}</i>
+      <div class="grow"><strong>${esc(h.k)}</strong><small>${h.n}× · avg ${money(Math.round(h.sum/h.n))}</small></div>
+      <div class="r"><strong>${money(h.sum)}</strong><small>≈ ${money(Math.round(h.sum*mult))}/yr</small></div>
+    </div>`).join('')}</div>`:''}
+    ${top5.length?`<div class="row sec"><h2>Largest Transactions</h2><small>Top ${top5.length}</small></div>
+    <div class="card">${top5.map((x,i)=>`<button class="leader-row" style="width:100%;text-align:left" data-id="${x.id}">
+      <i class="leader-rank ${i===0?'top':''}">${i+1}</i>
+      <div class="grow"><strong>${title(x)}</strong><small>${fmt(x.date)} · ${nm(x.cat)} · ${esc(x.acc||'Not set')}</small></div>
+      <div class="r"><strong>${money(x.amt)}</strong><small>${total?Math.round(x.amt/total*100):0}% share</small></div>
+    </button>`).join('')}</div>`:''}`;
+}
+
+let simPct=20,simBaseMo=0,simCat='';
+function simStats(pct){
+  const mo=Math.round(simBaseMo*pct/100);
+  const yr=mo*12;
+  const fv3=sipFuture(mo,0.10,3);
+  let goalMsg='Set a goal in Plan to see days saved.';
+  if(S.goal&&S.goal.target>(S.goal.saved||0)&&mo>0){
+    const need=S.goal.target-(S.goal.saved||0);
+    const cur=Math.max(100,income()-spent()>0?income()-spent():(S.profile?.monthlySaving||mo));
+    const dSaved=Math.max(1,Math.round((need/cur-need/(cur+mo))*30));
+    goalMsg=`Hits <strong>${esc(S.goal.name)}</strong> ~${dSaved>365?'1+ yr':dSaved===1?'1 day':dSaved+' days'} faster!`;
+  }
+  return {mo,yr,fv3,goalMsg};
+}
+function whatIfCard(cats){
+  const disc=cats.find(([k])=>!NEED_CATS.has(k))||cats[0];
+  if(!disc||disc[1]<=0)return '';
+  simCat=disc[0];
+  simBaseMo=disc[1]*(per==='week'?4.33:per==='year'?1/12:1);
+  const st=simStats(simPct);
+  return `<div class="sim-card" style="margin-top:14px">
+    <div class="row">
+      <div><h2 style="font-size:15.5px">What-If Simulator</h2><small>Cut <strong>${nm(simCat)}</strong> by <strong id="sim-pct-lbl" style="color:var(--purple)">${simPct}%</strong></small></div>
+      <span class="pro-chip">PRO</span>
+    </div>
+    <input id="sim-range" class="sim-slider" type="range" min="10" max="50" step="5" value="${simPct}" aria-label="Percentage reduction">
+    <div class="kpi-3" style="margin-top:0">
+      <div class="kpi-box"><small>Saved / Mo</small><strong id="sim-mo" style="color:var(--pos)">${money(st.mo)}</strong></div>
+      <div class="kpi-box"><small>Saved / Yr</small><strong id="sim-yr">${money(st.yr)}</strong></div>
+      <div class="kpi-box"><small>3-Yr @ 10%</small><strong id="sim-fv" style="color:var(--purple)">${money(st.fv3)}</strong></div>
+    </div>
+    <small id="sim-goal" style="display:block;margin-top:9px;text-align:center">${st.goalMsg}</small>
+  </div>`;
+}
+
+function heatmapCard(){
+  const now=new Date(),today=ago(0),m=between(from('month'),today);
   const byDay=Object.fromEntries(group(m,'date')),top=Math.max(...Object.values(byDay),1),len=mlen();
   let cells='<span></span>'.repeat((new Date(from('month')+'T12:00').getDay()+6)%7);
   for(let i=1;i<=len;i++){
     const d=today.slice(0,8)+String(i).padStart(2,'0'),v=byDay[d]||0,h=v?Math.round(20+v/top*80):0;
     cells+=`<button data-day="${d}" data-v="${v}" aria-label="${fmt(d)}, ${money(v)}" class="${d===today?'today':''} ${h>=58?'hi':''}" ${d>today?'disabled':''} style="--h:${h}%">${i}</button>`;
   }
-  const cal=`<div class="card" style="margin-top:14px">
-    <div class="row"><h2>Your month in squares</h2><small>Tap a day</small></div>
-    <small>Darker purple means higher spending.</small>
+  return `<div class="card" style="margin-top:14px">
+    <div class="row"><h2>Spend Intensity Calendar</h2><small>Tap a day</small></div>
     <div class="cal">${['M','T','W','T','F','S','S'].map(x=>`<small>${x}</small>`).join('')}${cells}</div>
+    <div class="cal-legend">Less <i style="background:var(--card-2)"></i><i style="background:color-mix(in srgb,var(--purple) 32%,var(--card))"></i><i style="background:color-mix(in srgb,var(--purple) 62%,var(--card))"></i><i style="background:var(--purple)"></i> More</div>
   </div>`;
-  if(!a.length)return cal;
-  const teas=S.tx.filter(x=>/\btea\b|\bchai\b|चाय|चहा/i.test(x.note||''));
-  const cup=teas.length?sum(teas)/teas.length:15;
-  let quiet=0;
-  for(const d=new Date(((first&&first>from(per)?first:from(per))||today)+'T12:00');day(d)<=today;d.setDate(d.getDate()+1)){
-    if(!a.some(x=>x.date===day(d)))quiet++;
-  }
-  const big=a.reduce((p,x)=>x.amt>p.amt?x:p);
-  const wd=group(a.map(x=>({amt:x.amt,w:new Date(x.date+'T12:00').toLocaleDateString('en-IN',{weekday:'long'})})),'w')[0];
-  const card=(h,s)=>`<div class="fact"><h2>${h}</h2><small>${s}</small></div>`;
-  return `<div class="row sec"><h2>Your spending, in plain life</h2></div><div class="facts">
-    ${card(Math.round(t/cup).toLocaleString('en-IN')+' chais',`That is what ${money(t)} buys at ${money(Math.round(cup))} a cup`)}
-    ${card(quiet+(quiet===1?' quiet day':' quiet days'),'Days with nothing logged this '+per)}
-    ${card(money(big.amt),'Biggest single spend: '+title(big))}
-    ${card(wd[0],'Your costliest weekday, '+money(wd[1])+' in all')}
-    ${per==='month'&&now.getDate()>6?card('≈ '+money(Math.round(mt/now.getDate()*len)),'Where this month ends at your current pace'):''}
-  </div>${cal}`;
+}
+
+function executiveSummaryText(){
+  const mExp=between(from('month'),ago(0)),incM=income(),expM=sum(mExp);
+  const p=new Date();p.setDate(1);p.setMonth(p.getMonth()-1);
+  const pEnd=new Date(p.getFullYear(),p.getMonth()+1,0);
+  const prevArr=between(day(p),day(pEnd));
+  const hs=healthScoreData(mExp,prevArr,incM,expM);
+  const cats=group(mExp,'cat'),prevByCat=Object.fromEntries(group(prevArr,'cat'));
+  const alerts=smartAlerts(mExp,prevArr,cats,prevByCat,incM,expM);
+  const proj=Math.round((expM/Math.max(1,new Date().getDate()))*mlen());
+  const lines=[
+    `MONEVO INSIGHTS BRIEF — ${monthLabel()}`,
+    `Health Score: ${hs.score}/100 (${hs.grade})`,
+    `Spent so far: ${money(expM)}${incM?' | Income: '+money(incM)+' | Net: '+rs(incM-expM):''}`,
+    `Projected Month-End: ${money(proj)}`,
+    cats[0]?`Top Category: ${nm(cats[0][0])} (${money(cats[0][1])}, ${Math.round(cats[0][1]/Math.max(1,expM)*100)}%)`:'',
+    alerts.length?`\nKey Findings:\n`+alerts.slice(0,3).map((x,i)=>`${i+1}. ${x.title} (${x.impact})`).join('\n'):''
+  ].filter(Boolean);
+  return lines.join('\n');
 }
 
 /* Donut SVG generator (Reference Image 3) */
@@ -1413,11 +1836,9 @@ const V={
     <div id="list">${found()}</div>`;
   },
 
-  /* INSIGHTS — Exclusive analytics hub (all charts, trivia, report card, AI & pace) */
+  /* INSIGHTS — Premium paid-grade financial intelligence suite */
   insights(){
     const a=betweenAll(from(per),ago(0),reportType),t=sum(a),n=new Date();
-    const d=dow();
-    const wkDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((l,i)=>[l,i>d?0:sum(between(ago(d-i),ago(d-i)))]);
     const len=per==='week'?dow()+1:per==='month'?n.getDate():Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);
     const end=new Date(from(per)+'T12:00');end.setDate(end.getDate()-1);
     const start=new Date(end);
@@ -1427,30 +1848,88 @@ const V={
     const topBar=Math.max(t,prev,1),pc=prev?Math.round((t/prev-1)*100):0;
     const cats=group(a,'cat');
     if(activeSlice>=cats.length)activeSlice=-1;
-    const barRow=(l,v,c)=>`<div class="row" style="margin-top:8px"><small>${l}</small><strong style="font-size:12.5px">${money(v)}</strong></div><div class="track lg"><b style="width:${v/topBar*100}%;background:${c}"></b></div>`;
+    const catCnt=Object.fromEntries(cats.map(([k])=>[k,a.filter(x=>x.cat===k).length]));
     const payGroups=group(a,'acc');
+    const barRow=(l,v,c)=>`<div class="row" style="margin-top:8px"><small>${l}</small><strong style="font-size:12.5px">${money(v)}</strong></div><div class="track lg"><b style="width:${v/topBar*100}%;background:${c}"></b></div>`;
+
+    const mExp=between(from('month'),ago(0)),incM=income(),expM=sum(mExp);
+    const mPrevStart=new Date(n.getFullYear(),n.getMonth()-1,1),mPrevEnd=new Date(n.getFullYear(),n.getMonth(),0);
+    const mPrevArr=between(day(mPrevStart),day(mPrevEnd));
+    const hs=healthScoreData(mExp,mPrevArr,incM,expM);
+    const alerts=reportType==='expense'?smartAlerts(a,prevArr,cats,prevByCat,incM,expM):[];
+
+    const sr=38,sC=2*Math.PI*sr,sDash=`${(hs.score/100*sC).toFixed(1)} ${sC.toFixed(1)}`;
+    const sColor=hs.score>=78?'#34D399':hs.score>=60?'#A78BFA':hs.score>=45?'#FBBF24':'#FB7185';
+    const scoreCard=`<section class="score-hero">
+      <div class="score-top">
+        <div class="score-ring">
+          <svg viewBox="0 0 92 92">
+            <circle cx="46" cy="46" r="${sr}" stroke="rgba(255,255,255,.14)"/>
+            <circle cx="46" cy="46" r="${sr}" stroke="${sColor}" stroke-dasharray="${sDash}"/>
+          </svg>
+          <div class="score-ring-mid"><strong>${hs.score}</strong><span>/ 100</span></div>
+        </div>
+        <div class="score-copy">
+          <small>Financial Health Score</small>
+          <h2>${hs.score>=78?'Strong':hs.score>=60?'Steady':hs.score>=45?'Fair':'At Risk'} <span class="score-grade">${hs.grade}</span></h2>
+          <p>${esc(hs.verdict)}</p>
+        </div>
+      </div>
+      <div class="pillars">
+        ${hs.pillars.map(([lbl,val,max,hint])=>`<div class="pillar">
+          <small><span>${lbl}</span><b>${val}/${max}</b></small>
+          <div class="pillar-track"><i style="width:${Math.round(val/max*100)}%"></i></div>
+          <small style="margin:3px 0 0;opacity:.6"><span>${esc(hint)}</span></small>
+        </div>`).join('')}
+      </div>
+    </section>`;
+
+    const netCard=incM>0?`<div class="card" style="margin-bottom:14px">
+      <div class="row">
+        <div><small>Net Cashflow (This Month)</small><h2 style="font-size:24px;color:${incM-expM>=0?'var(--pos)':'var(--neg)'};margin-top:2px">${incM-expM>=0?'+':''}${rs(incM-expM)}</h2></div>
+        <span class="delta-badge ${incM-expM>=0?'down':'up'}">${Math.round((incM-expM)/incM*100)}% saved</span>
+      </div>
+      <div class="kpi-3" style="grid-template-columns:1fr 1fr;margin-top:10px">
+        <div class="kpi-box"><small>Income</small><strong style="color:var(--pos)">${money(incM)}</strong></div>
+        <div class="kpi-box"><small>Expenses</small><strong style="color:var(--neg)">${money(expM)}</strong></div>
+      </div>
+    </div>`:'';
 
     return `<div class="page-head">
       <div class="page-head-left">
         <button class="icon-btn ghost" data-tab="home" aria-label="Back">${ic('back')}</button>
-        <h1>Insights</h1>
+        <h1 style="display:flex;align-items:center;gap:7px">Insights <span class="pro-chip">PRO</span></h1>
       </div>
       ${pick('per',[['week','This week'],['month','This month'],['year','This year']],per)}
     </div>
 
     <button class="insight-banner" style="margin:0 0 14px" data-tab="ai">
       ${ic('sparkle','sp')}
-      <strong>Ask Monevo AI for insights</strong>
+      <strong>Ask Monevo AI Analyst</strong>
       <span>Open ${ic('chevR')}</span>
     </button>
+
+    ${scoreCard}
+    ${netCard}
 
     <div class="segmented" role="tablist">
       <button type="button" class="${reportType==='expense'?'active':''}" data-rtype="expense">Expenses</button>
       <button type="button" class="${reportType==='income'?'active':''}" data-rtype="income">Income</button>
     </div>
 
-    <div class="row" style="margin-bottom:10px">
-      <h2>${reportType==='income'?'Income':'Expenses'} Breakdown</h2>
+    ${reportType==='expense'&&alerts.length?`
+      <div class="row sec" style="margin-top:6px"><h2>Money Leaks &amp; Signals</h2><small>${alerts.length} found</small></div>
+      <div class="leak-list">
+        ${alerts.map(al=>`<div class="leak-card ${al.sev}">
+          <div class="grow"><strong>${esc(al.title)}</strong><small>${esc(al.sub)}</small></div>
+          <span class="leak-impact">${esc(al.impact)}</span>
+        </div>`).join('')}
+      </div>`:''}
+
+    ${reportType==='expense'?`<div class="row sec"><h2>Cashflow Forecast</h2><small>${monthLabel()}</small></div>${burnRateCard(mExp,incM)}`:''}
+
+    <div class="row sec">
+      <h2>${reportType==='income'?'Income':'Category'} Breakdown</h2>
       <div class="chart-toggle">
         <button type="button" class="${chartMode==='bar'?'active':''}" data-cmode="bar" aria-label="Bar chart">${ic('report')}</button>
         <button type="button" class="${chartMode==='donut'?'active':''}" data-cmode="donut" aria-label="Donut chart">${ic('pie')}</button>
@@ -1472,21 +1951,22 @@ const V={
     </div>
 
     <div class="row sec">
-      <h2>All ${reportType==='income'?'Income':'Expenses'}</h2>
+      <h2>All ${reportType==='income'?'Income':'Categories'}</h2>
       <small>Total <strong style="color:var(--text)">${money(t)}</strong> · ${len}d</small>
     </div>
     ${cats.map(([k,v],i)=>{
       const pct=t>0?Math.round(v/t*100):0,pv=prevByCat[k]||0,dp=pv?Math.round((v/pv-1)*100):0;
+      const cnt=catCnt[k]||1,avg=Math.round(v/cnt);
       return `<button class="cat-card" style="width:100%;text-align:left" data-slice="${i}">
         <div class="cat-card-top">
           <i class="tile" style="background:${catSoft(k)};color:${catColor(k)}">${ic(k)}</i>
           <div class="cat-card-mid">
-            <strong>${nm(k)}</strong>
-            <small>${pct}% of total</small>
+            <strong>${nm(k)}${i===0&&cats.length>1?' <span class="pro-chip" style="font-size:8px;padding:2px 6px">#1</span>':''}</strong>
+            <small>${pct}% · ${cnt} tx · avg ${money(avg)}</small>
           </div>
           <div class="cat-card-right">
             <strong>${money(v)}</strong>
-            ${pv?`<span class="delta-badge ${dp>0?'up':'down'}">${dp>0?'+':''}${dp}% vs last ${per}</span>`:`<span class="delta-badge neutral">new</span>`}
+            ${pv?`<span class="delta-badge ${dp>0?'up':'down'}">${dp>0?'+':''}${dp}% vs prev</span>`:`<span class="delta-badge neutral">new</span>`}
           </div>
         </div>
         <div class="track" style="margin:10px 0 0"><b style="width:${pct}%;background:${catColor(k)}"></b></div>
@@ -1494,23 +1974,27 @@ const V={
     }).join('')||empty}
 
     ${reportType==='expense'?`
-      ${signature()}
-      <div class="row sec"><h2>Report card</h2></div>
-      <div class="card">${reportCard()}</div>
-      <div class="row sec"><h2>This Week</h2><small>${fmt(ago(d))} – ${fmt(ago(0))}</small></div>
-      <div class="card">${bars(wkDays,d,false)}</div>
-      ${lastsCard()}
-      ${fun()}
-      ${story(a,t)}
+      <div class="row sec"><h2>Allocation Benchmark</h2></div>
+      ${allocationCard(a,incM,expM)}
+      <div class="row sec"><h2>Rhythm &amp; Peaks</h2></div>
+      ${dayRhythmCard(a)}
+      ${habitsAndTopCard(a,t)}
+      ${whatIfCard(cats)}
+      ${heatmapCard()}
     `:''}
 
     <div class="card" style="margin-top:14px">
-      <div class="row"><h2>How you paid</h2><small>This ${per}</small></div>
+      <div class="row"><h2>Payment Channel Mix</h2><small>This ${per}</small></div>
       ${payGroups.length?`${seg(payGroups)}
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px">
-          ${payGroups.map(([k,v],i)=>`<div><small><i class="dot" style="background:var(--${'abcd'[i%4]})"></i>${esc(k)}</small><div style="font-size:16px;font-weight:800;margin-top:2px">${money(v)}</div></div>`).join('')}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px">
+          ${payGroups.map(([k,v],i)=>{
+            const cnt=a.filter(x=>x.acc===k).length;
+            return `<div class="kpi-box" style="text-align:left"><small><i class="dot" style="background:var(--${'abcd'[i%4]})"></i>${esc(k)} · ${t?Math.round(v/t*100):0}%</small><strong>${money(v)}</strong><small style="margin-top:2px">${cnt} tx · avg ${money(Math.round(v/Math.max(1,cnt)))}</small></div>`;
+          }).join('')}
         </div>`:'<p class="mute" style="margin:8px 0 0">No payment data yet.</p>'}
-    </div>`;
+    </div>
+
+    <button class="btn dark wide" style="margin-top:14px" data-do="copy-insights">${ic('sparkle')} Copy Executive Insight Report</button>`;
   },
 
   /* PLAN (Reference Image 3 Goals & Budgets + Udhaar, Recurring, Report Card, CSV) */
@@ -2156,6 +2640,7 @@ document.addEventListener('click',e=>{
   else if(a==='theme'){const dark=S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;S.theme=dark?'light':'dark';save();render()}
   else if(a==='remind'){S.remind=!S.remind;save();t.textContent=S.remind?'On':'Off';if(S.remind)window.Notification?.requestPermission?.()}
   else if(a==='remind-toggle'){S.remind=!S.remind;save();if(S.remind)window.Notification?.requestPermission?.();render();toast(S.remind?'Evening reminders turned on':'Evening reminders turned off')}
+  else if(a==='copy-insights'){const txt=executiveSummaryText();navigator.clipboard?.writeText(txt).then(()=>toast('Executive insight report copied!'),()=>toast('Copy failed — allow clipboard access.'))}
   else if(a==='savefile')saveFile();
   else if(a==='earn'){const d=$('#dlg');d.innerHTML=`<form method="dialog"><h2>Earn is coming soon</h2><p class="mute">We’re planning part-time work from local businesses for students. No jobs are listed yet.</p><div class="actions"><button class="btn pri">Close</button></div></form>`;d.onclose=null;d.showModal()}
   else if(a==='console')ownerConsole();
@@ -2183,7 +2668,18 @@ document.addEventListener('submit',e=>{
   if(e.target.id==='f'){e.preventDefault();const v=$('#say').value;if(v.trim())add(v)}
   else if(e.target.id==='ai-form'){e.preventDefault();ask_ai($('#ask').value)}
 });
-document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=found()}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=found()}
+  else if(e.target.id==='sim-range'){
+    simPct=+e.target.value;
+    const st=simStats(simPct);
+    if($('#sim-pct-lbl'))$('#sim-pct-lbl').textContent=simPct+'%';
+    if($('#sim-mo'))$('#sim-mo').textContent=money(st.mo);
+    if($('#sim-yr'))$('#sim-yr').textContent=money(st.yr);
+    if($('#sim-fv'))$('#sim-fv').textContent=money(st.fv3);
+    if($('#sim-goal'))$('#sim-goal').innerHTML=st.goalMsg;
+  }
+});
 document.addEventListener('change',async e=>{
   const t=e.target,v=t.value;
   if(t.id==='bkf'&&t.files?.[0]){$('#bk').value=await t.files[0].text();importFromBox();return}
