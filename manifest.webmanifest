@@ -1,7 +1,7 @@
 {
   "name": "Monevo",
   "short_name": "Monevo",
-  "description": "Voice-first personal finance tracker with streaks, quick-repeat, SMS parser, PRO insights, goals, udhaar, group splits and AI.",
+  "description": "Voice-first personal finance tracker with streaks, quick-repeat, PRO insights, goals, udhaar, group splits and AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
