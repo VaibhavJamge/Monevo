@@ -98,7 +98,7 @@
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100%}
+html,body{margin:0;padding:0;min-height:100%;width:100%;max-width:100%;overflow-x:hidden}
 body{
   background:var(--outer);
   color:var(--text);
@@ -106,11 +106,13 @@ body{
   font-variant-numeric:tabular-nums;
 }
 #shell{
+  width:100%;
   max-width:440px;
   min-height:100dvh;
   margin:0 auto;
   background:var(--bg);
   position:relative;
+  overflow-x:clip;
   box-shadow:0 0 60px rgba(32,20,74,.10);
 }
 main{padding:0 0 calc(108px + env(safe-area-inset-bottom,0px))}
@@ -127,7 +129,8 @@ button:active{transform:scale(.96)}
 input,select,textarea{font-size:16px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--purple) 60%,transparent);outline-offset:2px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.row>*{min-width:0}
 .col{display:flex;flex-direction:column;gap:4px}
 .mute,small{color:var(--mute);font-size:12px}
 .sec{margin:20px 0 10px}
@@ -196,7 +199,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .home-hero{
   background:var(--hero-grad);
   color:#fff;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 18px 46px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px 44px;
   position:relative;overflow:hidden;
 }
 .home-hero::before{
@@ -209,7 +212,10 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   background:radial-gradient(circle,rgba(202,174,255,.35) 0%,transparent 70%);
   pointer-events:none;
 }
-.home-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.hero-meta-stack{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.hero-date-meta,.streak-pill{white-space:nowrap;flex-shrink:0}
+.oc-table-wrap{-webkit-overflow-scrolling:touch}
 .avatar-wrap{position:relative;padding:0;border-radius:50%;flex:none}
 .avatar{
   width:44px;height:44px;border-radius:50%;overflow:hidden;
@@ -246,23 +252,24 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 }
 .hero-date-meta.reset{background:#fff;color:var(--purple-d);border-color:#fff}
 .day-slider-wrap{
-  position:relative;z-index:1;margin:16px -6px 0;
-  display:flex;align-items:center;gap:2px;touch-action:pan-y;user-select:none;
+  position:relative;z-index:1;margin:14px 0 0;width:100%;max-width:100%;
+  display:flex;align-items:center;gap:3px;touch-action:pan-y;user-select:none;
 }
 .slider-arrow{
-  width:28px;height:36px;border-radius:10px;
+  width:24px;height:34px;border-radius:10px;
   color:rgba(255,255,255,.85);display:grid;place-items:center;flex:none;
-  background:rgba(255,255,255,.10);
+  background:rgba(255,255,255,.12);padding:0;
 }
 .slider-arrow:hover{background:rgba(255,255,255,.22)}
-.slider-arrow svg{width:16px;height:16px;stroke-width:2.5}
+.slider-arrow svg{width:15px;height:15px;stroke-width:2.5}
 .day-slider{
-  flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
-  align-items:center;padding:4px 2px;
+  flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;
+  align-items:center;padding:4px 1px;
 }
 .day-pill{
+  min-width:0;width:100%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:7px 2px;border-radius:16px;color:#fff;
+  padding:6px 1px;border-radius:14px;color:#fff;
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.10);
   transition:transform .2s,background .2s,opacity .2s;
 }
@@ -300,10 +307,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   padding:22px 16px 6px;
   position:relative;z-index:2;
 }
-.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+.money-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;margin-top:11px}
 .money-card{
+  min-width:0;
   background:var(--card);border:1px solid var(--line);
-  border-radius:20px;padding:15px 14px;text-align:left;
+  border-radius:20px;padding:14px 12px;text-align:left;
   box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
 }
 .money-card .meta{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);font-weight:500}
@@ -350,14 +358,14 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 :root[data-theme=dark] .lang-pill.on{color:var(--purple-l)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lang-pill.on{color:var(--purple-l)}}
 
-.entry-form{display:flex;align-items:center;gap:8px;margin-top:12px}
+.entry-form{display:flex;align-items:center;gap:8px;margin-top:12px;width:100%;min-width:0}
 .entry-field{
   flex:1;min-width:0;display:flex;align-items:center;gap:6px;
   background:var(--card);border:1px solid var(--line);border-radius:99px;
-  padding:5px 6px 5px 15px;box-shadow:var(--shadow);
+  padding:5px 6px 5px 14px;box-shadow:var(--shadow);
 }
 .entry-field:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px color-mix(in srgb,var(--purple) 16%,transparent)}
-.entry-field input{flex:1;padding:8px 0;outline:0;font-size:14px}
+.entry-field input{flex:1;width:100%;min-width:0;padding:8px 0;outline:0;font-size:14px}
 .mic-btn{
   width:38px;height:38px;border-radius:50%;
   background:var(--purple-soft);color:var(--purple);
@@ -667,18 +675,20 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 /* Bottom Navigation (Exact Reference Layout: Home, Report, +, Plan, Settings) */
 #nav{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:10;
-  width:min(100%,440px);
+  width:100%;max-width:440px;
   background:var(--card);
   border-top:1px solid var(--line);
   border-radius:24px 24px 0 0;
   box-shadow:var(--nav-shadow);
-  padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));
-  display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;align-items:end;
+  padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 68px minmax(0,1fr) minmax(0,1fr);align-items:end;
 }
 #nav button{
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:10.5px;font-weight:600;color:var(--mute);padding:4px 0;
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;
+  font-size:10.5px;font-weight:600;color:var(--mute);padding:4px 2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+#nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nav button svg{width:22px;height:22px}
 #nav button[aria-current=page]{color:var(--text)}
 #nav button[aria-current=page] svg{stroke-width:2.3}
@@ -1164,10 +1174,10 @@ syncCustomCats();
 .swatch.on{border-color:var(--text);transform:scale(1.12)}
 
 /* ============ AUTOMATIC RESPONSIVE LAYOUT (TABLET & LAPTOP / DESKTOP) ============ */
-.desk-only{display:none}
+.desk-only,#nav .desk-only{display:none!important}
 @media(min-width:900px){
   body{background:var(--bg)}
-  .desk-only{display:flex}
+  .desk-only,#nav .desk-only{display:flex!important}
   #shell{
     max-width:100%;margin:0;min-height:100dvh;box-shadow:none;
     display:block;
@@ -1212,7 +1222,13 @@ syncCustomCats();
   #nav .fab svg{width:19px;height:19px}
   #nav .fab::after{content:"Speak Expense"}
   #nav .fab.on::after{content:"Listening…"}
-  #nav .nav-set-desk{margin-top:auto;order:20;border-top:1px solid var(--line);padding-top:12px;border-radius:0}
+  #nav .nav-set-desk{
+    margin-top:auto;order:20;position:relative;border-radius:14px;
+  }
+  #nav .nav-set-desk::before{
+    content:"";position:absolute;top:-8px;left:6px;right:6px;
+    border-top:1px solid var(--line);pointer-events:none;
+  }
 
   /* Spacious centered workspace to the right of sidebar */
   main,main.pad{
@@ -1314,7 +1330,7 @@ let tab='home',prevTab='home',q='',when='month',fc='',fp='',per='month',reportTy
 let lastVoiceSig='',lastVoiceAt=0;
 const haptic=(ms=15)=>{try{navigator.vibrate?.(ms)}catch(e){}};
 const mask=str=>S.hideBal?curInfo()[0]+'••••••':str;
-let homePeriod='month',pinToday=false,sel='',ok=true,last='';
+let sel='',ok=true,last='';
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){ok=false}
 if(!S.budget)S.budget={};
 if(!Array.isArray(S.tx))S.tx=[];
@@ -1610,22 +1626,6 @@ const bars=(items,now,hero=false)=>{
 const seg=l=>`<div class="seg">${l.map(([,v],i)=>`<b style="flex:${v};background:var(--${'abcd'[i%4]})"></b>`).join('')}</div>`;
 const nudge=()=>new Date().getHours()>=19&&!S.tx.some(x=>x.date===ago(0));
 
-/* Budget block on Home */
-function budgetCard(){
-  const b=+S.budget.All||0,v=spent();
-  if(!b)return `<div class="card row" style="margin-top:12px"><div><strong style="font-size:13.5px">No monthly budget yet</strong><small style="display:block">Set a limit to track daily safe spend</small></div><button class="chip purple" data-do="budget-edit">Set budget</button></div>`;
-  const n=new Date(),left=mlen()-n.getDate()+1,pc=Math.min(v/b*100,100),over=v>b;
-  const todaySpend=sum(between(ago(0),ago(0)));
-  const safe=Math.floor((b-v+todaySpend)/left-todaySpend);
-  return `<div class="card" style="margin-top:12px">
-    <div class="row">
-      <strong style="font-size:13.5px">${over?money(v-b)+' over budget':money(b-v)+' left this month'}</strong>
-      <small>of ${money(b)}</small>
-    </div>
-    <div class="track lg"><b style="width:${pc}%;background:${over?'var(--neg)':'var(--purple)'}"></b></div>
-    <small>${over?'Spent '+money(v)+' so far':(safe>=0?money(safe)+' safe to spend today':money(-safe)+' over today’s share')}</small>
-  </div>`;
-}
 /* ============ PREMIUM INSIGHTS ENGINE ============ */
 const NEED_CATS=new Set(['Bills','Groceries','Study','Health','Travel']);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -1853,9 +1853,9 @@ function burnRateCard(mExp,incM){
       ${elapsed<days?`<line x1="${lastX.toFixed(1)}" y1="${lastY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="${over?'var(--neg)':'var(--purple-l)'}" stroke-width="2" stroke-dasharray="4 4"/>`:''}
       <circle cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="4.5" fill="var(--purple)" stroke="#fff" stroke-width="2"/>
       ${elapsed<days?`<circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="4" fill="#fff" stroke="${over?'var(--neg)':'var(--purple)'}" stroke-width="2.2"/>`:''}
-      <text x="${PL}" y="${H-5}" font-size="9.5" fill="var(--mute)" font-weight="600">Day 1</text>
-      <text x="${lastX.toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="9.5" fill="var(--purple)" font-weight="700">Today</text>
-      <text x="${W-PR}" y="${H-5}" text-anchor="end" font-size="9.5" fill="var(--mute)" font-weight="600">Day ${days}</text>
+      ${elapsed>6?`<text x="${PL}" y="${H-5}" font-size="9.5" fill="var(--mute)" font-weight="600">Day 1</text>`:''}
+      <text x="${lastX.toFixed(1)}" y="${H-5}" text-anchor="${elapsed<=4?'start':elapsed>=days-4?'end':'middle'}" font-size="9.5" fill="var(--purple)" font-weight="700">${elapsed===days?'Today · Day '+days:(elapsed===1?'Day 1 · Today':'Today · Day '+elapsed)}</text>
+      ${elapsed<days-6?`<text x="${W-PR}" y="${H-5}" text-anchor="end" font-size="9.5" fill="var(--mute)" font-weight="600">Day ${days}</text>`:''}
     </svg>
     <div class="kpi-3">
       <div class="kpi-box"><small>Daily Burn</small><strong>${money(Math.round(burn))}</strong></div>
@@ -2052,7 +2052,8 @@ function ringSVG(pct,color){
 
 /* Activity search list */
 function found(){
-  const a=sorted(S.tx.filter(x=>(!when||x.date>=from(when))&&(!fc||x.cat===fc)&&(!fp||x.acc===fp)&&((x.note||'')+nm(x.cat)+(x.acc||'')).toLowerCase().includes(q.toLowerCase())));
+  const td=ago(0);
+  const a=sorted(S.tx.filter(x=>(when==='today'?x.date===td:(!when||x.date>=from(when)))&&(!fc||x.cat===fc)&&(!fp||x.acc===fp)&&((x.note||'')+nm(x.cat)+(x.acc||'')).toLowerCase().includes(q.toLowerCase())));
   const spend=a.filter(x=>x.cat!=='Income'),inc=a.filter(x=>x.cat==='Income');
   return `<div class="card row" style="margin:12px 0">
     <div><strong style="font-size:13.5px">Total spent</strong><br><small>${spend.length} expenses${inc.length?' · '+inc.length+' income':''}</small></div>
@@ -2415,7 +2416,7 @@ const V={
             <div class="avatar">${avatarInner(false)}</div>
             <span class="avatar-sub">${ic('wallet')}</span>
           </button>
-          <div style="display:flex;align-items:center;gap:6px">
+          <div class="hero-meta-stack">
             ${isToday
               ?`<span class="hero-date-meta">${monthLabel(activeDay)}</span>`
               :`<button type="button" class="hero-date-meta reset" data-date="${today}">← Today</button>`}
@@ -3042,7 +3043,7 @@ function quickAddModal(){
     </div>
   </form>`;
   d.onclose=null;d.showModal();
-  $('#qa-parse').onclick=()=>{const v=$('#qa-say').value.trim();d.close();if(v)add(v);else edit({id:uid(),amt:'',cat:'Food',acc:'Not set',date:ago(0),note:''},true)};
+  $('#qa-parse').onclick=()=>{const v=$('#qa-say').value.trim();d.close();if(v)add(v);else edit({id:uid(),amt:'',cat:'Food',acc:'Not set',date:sel||ago(0),note:''},true)};
   $('#qa-mic').onclick=()=>{d.close();listen()};
   d.querySelectorAll('[data-qa]').forEach(b=>b.onclick=()=>{
     const k=b.dataset.qa;d.close();
@@ -3310,7 +3311,7 @@ function ask(head,fields,done){
 }
 function recur(){
   let added=0;const m=mon(),today=new Date().getDate();
-  for(const r of S.rec||[]){const due=Math.min(r.day,mlen());if(r.last<m&&today>=due){S.tx.push({id:uid(),amt:r.amt,cat:r.cat,acc:'Not set',date:m+'-'+String(due).padStart(2,'0'),note:r.name});r.last=m;added++}}
+  for(const r of S.rec||[]){const due=Math.min(r.day,mlen());if((r.last||'')<m&&today>=due){S.tx.push({id:uid(),amt:r.amt,cat:r.cat,acc:'Not set',date:m+'-'+String(due).padStart(2,'0'),note:r.name});r.last=m;added++}}
   if(added){save();toast('Added '+added+' recurring payment'+(added>1?'s':''))}
 }
 const csv=()=>'\ufeff'+['Date,Type,Category,Amount,Paid using,Note',...sorted(S.tx).map(x=>[x.date,x.cat==='Income'?'Income':'Expense',nm(x.cat),x.amt,x.acc,x.note].map(v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(','))].join('\n');
@@ -3405,7 +3406,13 @@ document.addEventListener('click',e=>{
   const bp=e.target.closest('[data-bill-pay]');
   if(bp){
     const bl=upcomingBills()[+bp.dataset.billPay];
-    if(bl){const tx={id:uid(),amt:bl.amt,cat:bl.cat,acc:'UPI',date:ago(0),note:bl.name};S.tx.push(tx);if(bl.kind==='rec')bl.ref.last=mon();save();haptic(15);logEvent('bill_mark_paid',{amt:bl.amt});render();toast(`Marked ${bl.name} paid · ${money(bl.amt)}`,()=>{S.tx=S.tx.filter(x=>x!==tx)})}
+    if(bl){
+      const prevLast=bl.kind==='rec'?bl.ref.last:null;
+      const tx={id:uid(),amt:bl.amt,cat:bl.cat,acc:'UPI',date:ago(0),note:bl.name};
+      S.tx.push(tx);if(bl.kind==='rec')bl.ref.last=mon();
+      save();haptic(15);logEvent('bill_mark_paid',{amt:bl.amt});render();
+      toast(`Marked ${bl.name} paid · ${money(bl.amt)}`,()=>{S.tx=S.tx.filter(x=>x!==tx);if(bl.kind==='rec')bl.ref.last=prevLast});
+    }
     return;
   }
   const ga=e.target.closest('[data-gadd]');
@@ -3442,13 +3449,11 @@ document.addEventListener('click',e=>{
   if(a==='voice-add')listen();
   else if(a==='quick-add')quickAddModal();
   else if(a==='settings')settingsModal();
-  else if(a==='toggle-pin'){pinToday=!pinToday;sel='';render()}
-  else if(a==='cycle-period'){const seq=['month','week','today',''];homePeriod=seq[(seq.indexOf(homePeriod)+1)%seq.length];sel='';pinToday=false;render()}
   else if(['profile-edit','income-edit','budget-edit','fixed-edit','goal-edit','payments-edit','currency','notifications','preferences','privacy','help'].includes(a))profileDialog(a);
   else if(a==='setup-edit'||a==='role')onboard();
   else if(a==='export'||a==='import'||a==='delete-data')profileDataAction(a);
   else if(a==='copy-backup'){const v=$('#profile-backup')?.value||'';navigator.clipboard?.writeText(v).then(()=>toast('Backup copied'),()=>toast('Select and copy manually'))}
-  else if(a==='restore-backup'){try{const data=JSON.parse($('#profile-restore').value);if(!data||!Array.isArray(data.tx))throw Error();S={...S,...data};save();$('#dlg').close();render();toast('Backup restored')}catch(err){toast('That backup could not be read')}}
+  else if(a==='restore-backup'){try{const data=JSON.parse($('#profile-restore').value);if(!data||!Array.isArray(data.tx))throw Error();S={...S,...data};syncCustomCats();save();$('#dlg').close();render();toast('Backup restored')}catch(err){toast('That backup could not be read')}}
   else if(a==='export-inline'){const v=JSON.stringify(S);$('#bk').value=v;$('#bk').select();navigator.clipboard?.writeText(v).then(()=>$('#bk').value='Copied. Paste it somewhere safe.',()=>{})}
   else if(a==='import-inline'){importFromBox()}
   else if(a==='new')edit({id:uid(),amt:'',cat:'Food',acc:'Not set',date:sel||ago(0),note:''},true);
@@ -3477,12 +3482,17 @@ function importFromBox(){
   try{
     const have=new Set(S.tx.map(x=>x.id));
     const data=JSON.parse($('#bk').value);
+    if(!Array.isArray(data)&&Array.isArray(data.customCats)){
+      S.customCats=[...(S.customCats||[])];
+      for(const c of data.customCats){if(c?.name&&!S.customCats.some(x=>x.name===c.name))S.customCats.push(c)}
+      syncCustomCats();
+    }
     const n=(Array.isArray(data)?data:data.tx).filter(x=>x.amt>0&&CATS[x.cat]&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&!have.has(+x.id)).map(x=>({id:+x.id||Math.random(),amt:+x.amt,cat:x.cat,date:x.date,acc:['UPI','Cash','Card','Bank'].includes(x.acc)?x.acc:'Not set',note:String(x.note||'')}));
     S.tx.push(...n);
     if(!Array.isArray(data)){
       Object.assign(S.budget,data.budget);S.learn={...data.learn,...S.learn};
       S.name||=data.name||'';
-      for(const k of ['role','inc','goal','profile','setupComplete','currency'])S[k]||=data[k];
+      for(const k of ['role','inc','goal','profile','setupComplete','currency','quietDays','groups','hideBal'])S[k]||=data[k];
       for(const k of ['rec','iou'])if(!S[k]?.length)S[k]=data[k];
     }
     save();$('#bk').value='Restored '+n.length+' entries';
@@ -3511,7 +3521,6 @@ document.addEventListener('change',async e=>{
   if(t.name==='setup-role'){setupCollect();setupDraft.role=v;setupDraft.source=({student:'parents',job:'salary',own:'freelance',other:'support'})[v];setupRender();return}
   if(t.dataset.b){S.budget[t.dataset.b]=+v;if(!+v)delete S.budget[t.dataset.b];return save()}
   if(t.id==='lang'){S.lang=v;return save()}
-  if(t.id==='home-period'){homePeriod=v;sel='';pinToday=false;render();return}
   if(t.id==='when')when=v;else if(t.id==='fc')fc=v;else if(t.id==='fp')fp=v;else if(t.id==='per'){per=v;activeSlice=-1}else return;
   render();
 });
@@ -3935,9 +3944,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 
-/* Launch logo splash dismissal (plays on every app open; tap to skip) */
+/* Launch logo splash dismissal (plays on every app open; skips immediately for shortcut actions) */
 (function initSplash(){
   const sp=$('#splash');if(!sp)return;
+  if(new URLSearchParams(location.search).get('action')){sp.remove();return}
   let closed=false;
   const dismiss=()=>{if(closed)return;closed=true;sp.classList.add('hide-out');setTimeout(()=>sp.remove(),520)};
   sp.addEventListener('click',dismiss);
